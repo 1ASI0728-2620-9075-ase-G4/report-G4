@@ -1,0 +1,194 @@
+{
+  "deploy": {
+    "chainId": 53105,
+    "genesis": "0xfe401648a4cd9b562815538f3fc178a3fef6f86bde35996f370a63112d7c18b3",
+    "contractAddress": "0x0b5E56D7cB84eC479428c8B1BaBd25BD9957fCE3",
+    "deploymentTransaction": "0x002457728339a817546fa7efd2e862f66cb3785e2c0f88f6f4c392600c510e42",
+    "deploymentBlock": 28,
+    "deploymentBlockHash": "0x10e2bc810ee067addf861eb0ffe23693089350b0d01a41569c5f3817ac5998b9",
+    "runtimeHash": "0x160c39c5e2fc727c0580c42c51d536834e9db6833cb9edf2086fcf55065a83a6",
+    "writerAddress": "0x9fFd15a9811cf522c07aE1df59f6815CE37E8dC3"
+  },
+  "scenarios": {
+    "online": {
+      "productId": 6,
+      "lotId": "aa862580-45d0-4ae6-821c-25fb216af64f",
+      "evidences": [
+        "96d8cb2b-98a0-4255-926b-71c969415258",
+        "1efdbb2a-dc79-4252-9936-fc4e5d0e66a6"
+      ],
+      "lotCode": "SPRINT3-ON-D0A2FF6A",
+      "readingSource": "SIMULATED",
+      "temperatureC": 13.75,
+      "idempotentReplay": true,
+      "confirmations": [
+        {
+          "id": "96d8cb2b-98a0-4255-926b-71c969415258",
+          "eventType": "LOT_REGISTERED",
+          "matches": true,
+          "eventCount": 1,
+          "nonce": 8,
+          "digest": "0xc28e68af508055150f82dcb8178d35cdd4d84216176ce2c487f1d22528e97441",
+          "hash": "0xcc180996059bac03458ad09b99972887352c4afc444837f58f058eaeb6825dd5",
+          "block": 1577,
+          "blockHash": "0x0a0b692cce1fa1744a431fa93a2edf8b412399eb1726f339e2f3cdfc7fb6ab75"
+        },
+        {
+          "id": "1efdbb2a-dc79-4252-9936-fc4e5d0e66a6",
+          "eventType": "CRITICAL_TEMPERATURE",
+          "matches": true,
+          "eventCount": 1,
+          "nonce": 9,
+          "digest": "0xcc5b31f93b9efd46d269730a5201ebe81ad35db228dca31d5b594cbdbbc495b5",
+          "hash": "0x9634f7c370dfc1925e279c631d29d15cc6a94de6c05ea2d073b3d0c780e32082",
+          "block": 1578,
+          "blockHash": "0x9ce0533d3299a3d11e066308742976f072c651c1351fbbe74af573211130c410"
+        }
+      ]
+    },
+    "offline": {
+      "productId": 7,
+      "lotId": "f0e4b598-5848-48ee-b82d-ffb4eb44a7d2",
+      "evidences": [
+        "392218c8-a3b9-4994-80c3-fd96d3b0dd88",
+        "57d8f25c-fc5b-4f77-83f4-79de396cfec5"
+      ],
+      "lotCode": "SPRINT3-OFF-D0A2FF6A",
+      "readingSource": "SIMULATED",
+      "temperatureC": 13.75,
+      "idempotentReplay": true,
+      "outageStarted": "2026-12-03T20:23:54.651Z",
+      "snapshotAt": "2026-12-03T20:24:06.402Z",
+      "pending": [
+        {
+          "evidenceId": "392218c8-a3b9-4994-80c3-fd96d3b0dd88",
+          "publicationStatus": "RETRYABLE_FAILURE",
+          "blockchainVerification": "RPC_UNAVAILABLE",
+          "localMatches": true,
+          "transactionHash": null,
+          "attempts": 1,
+          "lastError": "RPC_UNAVAILABLE"
+        },
+        {
+          "evidenceId": "57d8f25c-fc5b-4f77-83f4-79de396cfec5",
+          "publicationStatus": "RETRYABLE_FAILURE",
+          "blockchainVerification": "RPC_UNAVAILABLE",
+          "localMatches": true,
+          "transactionHash": null,
+          "attempts": 1,
+          "lastError": "RPC_UNAVAILABLE"
+        }
+      ],
+      "historicalAnchor": {
+        "evidenceId": "96d8cb2b-98a0-4255-926b-71c969415258",
+        "publicationStatus": "CONFIRMED",
+        "blockchainVerification": "RPC_UNAVAILABLE",
+        "localMatches": true,
+        "transactionHash": "0xcc180996059bac03458ad09b99972887352c4afc444837f58f058eaeb6825dd5",
+        "attempts": 2,
+        "lastError": null
+      },
+      "explorerRpcUnavailableHttp": 503
+    },
+    "recovery": {
+      "confirmations": [
+        {
+          "id": "392218c8-a3b9-4994-80c3-fd96d3b0dd88",
+          "eventType": "LOT_REGISTERED",
+          "matches": true,
+          "eventCount": 1,
+          "nonce": 10,
+          "digest": "0x003bf92e932c14692f05a6657061dc034c3204ddb7c03c440ac283420dcf5faa",
+          "hash": "0xb268598cf33d4210b3ecd5d27af0c470fe3cdb2cd55aab4a73dfb9ac4e512122",
+          "block": 1580,
+          "blockHash": "0x68cf81f1a7a346ffa2e968aa55d6fedb6af11ca02c2cc519c1f9c28a30941a69"
+        },
+        {
+          "id": "57d8f25c-fc5b-4f77-83f4-79de396cfec5",
+          "eventType": "CRITICAL_TEMPERATURE",
+          "matches": true,
+          "eventCount": 1,
+          "nonce": 11,
+          "digest": "0x2dcfee564aa4dcefffdee748cae34abbd5a4b974218b3b7844028cdbcc9c0924",
+          "hash": "0x0f71480643a8a7df1113a0bd635a5c3e4ff019c322d4db61bc4d23ea6b3b9d89",
+          "block": 1584,
+          "blockHash": "0xb044c1e8945280d36a9459153a2dd5ac42a8f633ec46af414159efb2656d5fea"
+        }
+      ],
+      "recoveredAt": "2026-12-03T20:24:51.275Z",
+      "preservedBlock": 1578,
+      "preservedBlockHash": "0x9ce0533d3299a3d11e066308742976f072c651c1351fbbe74af573211130c410"
+    }
+  },
+  "history": {
+    "reverifiedReceipts": [
+      {
+        "id": "672cb16f-6529-458b-a26d-53f747088603",
+        "digest": "0x5ee2242fbb7b843de395d3221137a0357cc68899fcd45ba25d066cba7ade5883",
+        "hash": "0xea9964e36d8acab25c4da662968d14ad130d6e20561dc785a194a654c88919de",
+        "block": 318,
+        "blockHash": "0xf0568954986bf8ac50ddbac35e20e6a07ad424d0d2c20a2cc2f4708b702a04bd"
+      },
+      {
+        "id": "31362a69-6974-46ae-9c3a-32f2d39f447c",
+        "digest": "0x8c8d51a43469dcac0010b4768c63111152be11126204384e21ee6f2b1211787b",
+        "hash": "0x0f58c6c428c4463fcd7d7558445d4101ecf3d4d13ea1a9eff945d14aff6b87a8",
+        "block": 319,
+        "blockHash": "0x72e3c9013c147c6a443fc206d69c97da5138c5caeb1b3b73f13116689a3f84eb"
+      },
+      {
+        "id": "95ae5b31-3518-4a77-bb5f-4c08da84d62e",
+        "digest": "0x0ce9c88df0950546aa1462124bdf896e7a868524a17f148cd2f6a88560e8cb82",
+        "hash": "0xfed7b0196a80b830a3a6cbb34e4228c0c58d8863e5df9cced61eced8c1f8e778",
+        "block": 323,
+        "blockHash": "0xaf6a028c05706804a03d747d1cfede943bfc9320d6c85c977d787192f8fe21b3"
+      },
+      {
+        "id": "d3d00a76-fa0f-471c-bb82-4c078784621b",
+        "digest": "0xe661464aa0fefd3469edf8d122b22c1faa69a52409cb1eb8175d18febd2911df",
+        "hash": "0xa2c66172a855af34c3b6c88d222e8e501fddaecbf9fbb169f065a376eb386df2",
+        "block": 321,
+        "blockHash": "0x3ef7c9a64e2db5d5b5f873693fc7c0e9033155d63c2e43e10874b7f2c93584d7"
+      }
+    ],
+    "preservedBlock": 328,
+    "preservedBlockHash": "0xbe73ac124dd5c088362dd7ca3a3469aa9602fb0fdc1ff81caf288b5cba828d59",
+    "originalFilePreserved": true
+  },
+  "login": {
+    "http": 200,
+    "authenticatedSession": true,
+    "httpOnly": true,
+    "corsOrigin": "http://localhost:4200"
+  },
+  "consensus": {
+    "before": {
+      "id": 53105,
+      "genesis": "0xfe401648a4cd9b562815538f3fc178a3fef6f86bde35996f370a63112d7c18b3",
+      "height": 1569,
+      "blockHash": "0x5449ba1eee8ed65ca89766a9c9c88dad764ddd7ba9ff812e8c1bb6723b4ef3c6",
+      "validators": [
+        "0xae33005477c7b6fa278b59632747df2a8057926e",
+        "0xb98a890a1fac37c45cc6f4fc08cb36b91377e486",
+        "0xc6dd2d757718b818d6463edc6aab90d82661b05b",
+        "0xfb94f87764c38e743fef08cb3aacec1c623a9109"
+      ],
+      "peers": 4,
+      "version": "besu/v26.11.1/linux-x86_64/openjdk-java-25"
+    },
+    "after": {
+      "id": 53105,
+      "genesis": "0xfe401648a4cd9b562815538f3fc178a3fef6f86bde35996f370a63112d7c18b3",
+      "height": 1588,
+      "blockHash": "0xa63a0b8293a342a616bd5bd99487f9de689c3bacd7d970415854c5f295b168a6",
+      "validators": [
+        "0xae33005477c7b6fa278b59632747df2a8057926e",
+        "0xb98a890a1fac37c45cc6f4fc08cb36b91377e486",
+        "0xc6dd2d757718b818d6463edc6aab90d82661b05b",
+        "0xfb94f87764c38e743fef08cb3aacec1c623a9109"
+      ],
+      "peers": 4,
+      "version": "besu/v26.11.1/linux-x86_64/openjdk-java-25"
+    }
+  }
+}

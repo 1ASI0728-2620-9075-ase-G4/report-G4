@@ -176,6 +176,12 @@
       - [7.2.X.6. Services Documentation Evidence for Sprint Review](#72x6-services-documentation-evidence-for-sprint-review)
       - [7.2.X.7. Software Deployment Evidence for Sprint Review](#72x7-software-deployment-evidence-for-sprint-review)
       - [7.2.X.8. Team Collaboration Insights during Sprint](#72x8-team-collaboration-insights-during-sprint)
+    - [7.2.3. Sprint 3](#723-sprint-3)
+      - [7.2.3.3. Development Evidence for Sprint Review](#7233-development-evidence-for-sprint-review)
+      - [7.2.3.4. Testing Suite Evidence for Sprint Review](#7234-testing-suite-evidence-for-sprint-review)
+      - [7.2.3.5. Execution Evidence for Sprint Review](#7235-execution-evidence-for-sprint-review)
+      - [7.2.3.6. Services Documentation Evidence for Sprint Review](#7236-services-documentation-evidence-for-sprint-review)
+      - [7.2.3.7. Software Deployment Evidence for Sprint Review](#7237-software-deployment-evidence-for-sprint-review)
   - [7.3. Validation Interviews](#73-validation-interviews)
     - [7.3.1. Diseño de Entrevistas](#731-diseño-de-entrevistas)
     - [7.3.2. Registro de Entrevistas](#732-registro-de-entrevistas)
@@ -5618,6 +5624,105 @@ El firmware se graba en el ESP32 desde Arduino IDE 2, con la placa *ESP32 Dev Mo
 El trabajo del Sprint 2 se distribuyó entre los aspectos de dispositivo IoT, Edge API, backend, aplicación móvil y despliegue, con líderes y colaboradores identificados en la matriz incluida en el Sprint Planning 2. Esta distribución orientó la asignación de tareas del Sprint Backlog 2.
 
 Como acuerdos derivados de la retrospectiva del Sprint 1, el equipo estableció el uso de **Conventional Commits**, la revisión de los checks de GitHub antes de integrar Pull Requests a `develop` y la necesidad de validar el dispositivo mediante hardware físico, además de las simulaciones en Wokwi. Estos compromisos se documentan en el Sprint Planning 2; el documento de origen no incorpora en este apartado un registro independiente de su cumplimiento.
+
+### 7.2.3. Sprint 3
+
+Como parte de las mejoras de Arquitectura de Software Emergentes, se desarrolló y validó localmente la integración de Blockchain para la trazabilidad alimentaria de FreshSense.
+
+#### 7.2.3.3. Development Evidence for Sprint Review
+
+##### Implementación de Blockchain para la trazabilidad alimentaria
+
+Como mejora tecnológica del Sprint 3 de Arquitectura de Software Emergentes, se incorporó un módulo de trazabilidad que permite registrar lotes de alimentos y generar evidencias asociadas a su conservación. Se implementó una red privada Hyperledger Besu 26.11.1 con consenso QBFT, cuatro validadores y un nodo RPC no validador, ejecutados mediante Docker Compose. El contrato inteligente `FreshSenseTraceability`, desarrollado en Solidity, almacena hashes SHA-256 y metadatos de las evidencias; los datos operativos permanecen en MySQL.
+
+Spring Boot se integra con la red mediante Web3j y el patrón Transactional Outbox, que conserva las evidencias pendientes de publicación y permite reintentar su envío ante interrupciones del RPC. La aplicación Angular permite consultar lotes, sus evidencias y el resultado de la verificación en cadena.
+
+| Repositorio | Rama | Commit | Aporte |
+|---|---|---|---|
+| [Backend](https://github.com/1ASI0728-2620-9075-ase-G4/Backend) | [feature/besu-private-network](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/tree/feature/besu-private-network) | [9b80208](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/commit/9b80208) | Integración con Besu, red QBFT, persistencia, explorador y scripts de validación y despliegue. |
+
+#### 7.2.3.4. Testing Suite Evidence for Sprint Review
+
+##### Pruebas de integración Blockchain
+
+El 3 de diciembre de 2026 se recuperó el laboratorio local y se comprobó el funcionamiento de la cadena original. En el reporte de ejecución se registraron 89 pruebas automatizadas aprobadas, distribuidas en 55 pruebas Java, 12 Angular y 22 Hardhat, además de la prueba de integración (smoke) de los servicios.
+
+| Escenario de validación | Resultado |
+|---|---|
+| Registro de lote y temperatura crítica con Besu disponible | Evidencias confirmadas en los bloques 1577 y 1578. |
+| Indisponibilidad temporal de Besu | Login operativo; dos evidencias conservadas en MySQL con estado `RETRYABLE_FAILURE`, error `RPC_UNAVAILABLE` y sin hash de transacción. |
+| Recuperación de la conexión | Publicación automática de las dos evidencias pendientes en los bloques 1580 y 1584. |
+| Integridad e idempotencia | Los cuatro hashes SHA-256 locales coinciden con los registrados en cadena y existe un solo evento por evidencia; el reporte de ejecución también registra el rechazo de un digest alterado. |
+| Persistencia del historial | Se conservaron el despliegue original y los recibos históricos; se verificó el hash del bloque 328. |
+
+Los resultados del anclaje, los hashes, los estados durante el corte y la composición de la red se encuentran en el [registro JSON de la validación](Assets/sprint3/blockchain/blockchain-resultados.json). Las pruebas de temperatura se realizaron con lecturas sintéticas de 13,75 °C, superiores al umbral crítico de 12 °C de la regla evaluada. La validación integral con el dispositivo físico ESP32 permanece pendiente.
+
+#### 7.2.3.5. Execution Evidence for Sprint Review
+
+##### Ejecución de la trazabilidad Blockchain
+
+Desde la aplicación web se consultaron los lotes `SPRINT3-ON-D0A2FF6A` y `SPRINT3-OFF-D0A2FF6A`, creados con la red disponible y durante una interrupción, respectivamente.
+
+<figure style="margin:1.5em 0;text-align:center">
+<img src="Assets/sprint3/blockchain/blockchain-trazabilidad-lotes.png" alt="Lotes registrados en el módulo de trazabilidad de FreshSense." style="max-width:100%;height:auto"/>
+<figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Lotes registrados en el módulo de trazabilidad de FreshSense.</em></figcaption>
+</figure>
+
+El registro de lote fue confirmado en el bloque 1577. La lectura crítica simulada de 13,75 °C fue confirmada en el bloque 1578. La aplicación muestra la coincidencia del hash local, la confirmación de publicación y la verificación en cadena.
+
+<figure style="margin:1.5em 0;text-align:center">
+<img src="Assets/sprint3/blockchain/blockchain-temperatura-critica.png" alt="Evidencia de temperatura crítica simulada verificada en el bloque 1578." style="max-width:100%;height:auto"/>
+<figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Evidencia de temperatura crítica simulada verificada en el bloque 1578.</em></figcaption>
+</figure>
+
+Tras restablecer la red, el mecanismo Outbox publicó automáticamente el registro del segundo lote y su lectura crítica, confirmados en los bloques 1580 y 1584. La transacción correspondiente a la temperatura crítica recuperada se comprobó también mediante el explorador QBFT.
+
+<figure style="margin:1.5em 0;text-align:center">
+<img src="Assets/sprint3/blockchain/blockchain-recuperacion-outbox.png" alt="Verificación de la evidencia de temperatura crítica recuperada en el bloque 1584." style="max-width:100%;height:auto"/>
+<figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Verificación de la evidencia de temperatura crítica recuperada en el bloque 1584.</em></figcaption>
+</figure>
+
+<figure style="margin:1.5em 0;text-align:center">
+<img src="Assets/sprint3/blockchain/blockchain-transaccion-confirmada.png" alt="Transacción exitosa del bloque 1584, con un evento registrado en el contrato inteligente." style="max-width:100%;height:auto"/>
+<figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Transacción exitosa del bloque 1584, con un evento registrado en el contrato inteligente.</em></figcaption>
+</figure>
+
+**Evidencias complementarias:** [registro de lote confirmado en el bloque 1577](Assets/sprint3/blockchain/blockchain-registro-lote.png) y [registro de lote recuperado en el bloque 1580](Assets/sprint3/blockchain/blockchain-lote-recuperado.png).
+
+#### 7.2.3.6. Services Documentation Evidence for Sprint Review
+
+##### Servicio de consulta de anclaje Blockchain
+
+El Backend API expone el endpoint autenticado `GET /api/traceability/evidences/{evidenceId}/anchoring`, que permite consultar el estado de publicación, la integridad local, la verificación en cadena y los datos de anclaje, como Chain ID, dirección del contrato, hash de transacción y bloque.
+
+<figure style="margin:1.5em 0;text-align:center">
+<img src="Assets/sprint3/blockchain/blockchain-swagger-api.png" alt="Especificación OpenAPI del endpoint de consulta de anclaje de evidencias." style="max-width:100%;height:auto"/>
+<figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Especificación OpenAPI del endpoint de consulta de anclaje de evidencias.</em></figcaption>
+</figure>
+
+La documentación técnica y los procedimientos de arranque se encuentran en [BESU_LOCAL.md](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/blob/feature/besu-private-network/blockchain/besu/BESU_LOCAL.md).
+
+#### 7.2.3.7. Software Deployment Evidence for Sprint Review
+
+##### Despliegue local de la red Blockchain
+
+La infraestructura Blockchain se desplegó localmente mediante Docker Compose, conservando el historial de la cadena y el contrato inteligente en volúmenes persistentes e identidades de red protegidas. El laboratorio utiliza Hyperledger Besu 26.11.1, Chain ID `53105` y cuatro validadores QBFT en un mismo equipo. El explorador permite consultar los bloques y las transacciones registradas.
+
+<figure style="margin:1.5em 0;text-align:center">
+<img src="Assets/sprint3/blockchain/blockchain-explorer-qbft.png" alt="Explorador QBFT de FreshSense: cadena 53105, altura 1729 y cuatro validadores activos." style="max-width:100%;height:auto"/>
+<figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Explorador QBFT de FreshSense: cadena 53105, altura 1729 y cuatro validadores activos.</em></figcaption>
+</figure>
+
+| Recurso | Dirección o identificador local |
+|---|---|
+| Aplicación web | `http://localhost:4200` |
+| Backend API | `http://localhost:8080` |
+| Besu JSON-RPC | `http://127.0.0.1:8855` |
+| Explorador QBFT | `http://127.0.0.1:25000` |
+| Contrato inteligente | `0x0b5E56D7cB84eC479428c8B1BaBd25BD9957fCE3` |
+| Bloque de despliegue del contrato | 28 |
+
+El despliegue de Blockchain en Azure quedó pendiente debido al agotamiento de los créditos de Azure for Students y a las restricciones de presupuesto del proyecto. Se dispone de una [guía técnica para el despliegue cloud](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/blob/feature/besu-private-network/blockchain/besu/DEPLOY_AZURE.md), pero la integración con el backend alojado en Azure aún no ha sido validada. Para la sustentación se utilizará el entorno local, en el que se comprobó el funcionamiento del registro, la verificación y la recuperación de evidencias.
 
 ## 7.3. Validation Interviews
 
