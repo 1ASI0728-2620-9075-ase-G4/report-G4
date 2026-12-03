@@ -5627,55 +5627,633 @@ Como acuerdos derivados de la retrospectiva del Sprint 1, el equipo estableció 
 
 ### 7.2.3. Sprint 3
 
-Como parte de las mejoras de Arquitectura de Software Emergentes, se desarrolló y validó localmente la integración de Blockchain para la trazabilidad alimentaria de FreshSense.
+### 7.2.3. Sprint 3
+
+El Sprint 3 corresponde a la última iteración de desarrollo del proyecto FreshSense. Su objetivo principal es consolidar las funcionalidades de la solución, mejorar la experiencia de usuario a partir de los resultados de las entrevistas de validación e incorporar tecnologías emergentes que permitan fortalecer la trazabilidad y la integridad de la información relacionada con la conservación de alimentos perecibles.
+
+Durante este Sprint se consideran dos líneas de trabajo principales. La primera comprende las mejoras de la aplicación web y la Landing Page, incluyendo filtros avanzados de inventario, búsqueda global, onboarding, accesibilidad en tablets, visualización del etileno, identificación del origen de las alertas y reportes de productos descartados.
+
+La segunda comprende la implementación de Blockchain mediante una red privada Hyperledger Besu, contratos inteligentes desarrollados en Solidity y mecanismos de integración con el backend de FreshSense. Esta implementación permite registrar evidencias de trazabilidad, verificar su integridad y conservar las operaciones pendientes de publicación ante interrupciones de conectividad mediante el patrón Transactional Outbox.
+
+Las mejoras funcionales corresponden a componentes compartidos del proyecto FreshSense, mientras que la integración de Blockchain constituye una ampliación tecnológica desarrollada específicamente para el curso de Arquitectura de Software Emergentes.
+
+
+#### 7.2.3.1. Sprint Planning 3
+
+El alcance del tercer Sprint se establece considerando los resultados obtenidos durante el Sprint 2, las oportunidades de mejora identificadas en las entrevistas de validación y la incorporación de tecnologías emergentes para fortalecer la arquitectura de FreshSense.
+
+Las entrevistas permitieron identificar dificultades relacionadas con la visibilidad de los productos próximos a vencer, la búsqueda de información, la identificación del origen de las alertas, la presentación de reportes y la representación de los segmentos objetivo en la Landing Page.
+
+Asimismo, se considera la necesidad de proporcionar mecanismos que permitan verificar la integridad de las evidencias relacionadas con la trazabilidad alimentaria, evitando depender exclusivamente de los registros almacenados en una base de datos centralizada.
+
+| Sprint # | Sprint 3 |
+|---|---|
+| **Sprint Planning Background** | |
+| Date | 20/11/2026 (fecha de referencia del Sprint compartido, pendiente de confirmación para Arquitectura) |
+| Time | 16:00 (pendiente de confirmación) |
+| Location | Reunión virtual vía Discord |
+| Prepared By | Por confirmar por el equipo |
+| Team Members | Gonzáles Valverde Carlos Matthew / Ramos Calagua Sebastian Alexander / Mostajo Orosco Maria Fernanda / Cossar Sánchez Eduardo Jose / Tuesta Marin Romina Alejandra |
+| Previous Sprint Review Summary | Durante el Sprint 2 se incorporó la primera versión de la aplicación móvil, el Edge API desarrollado en Flask y la integración del sensor de gas etileno con el dispositivo ESP32. Asimismo, se actualizaron los servicios del backend para recibir y procesar las lecturas de etileno y generar alertas ante condiciones de riesgo. Se mantuvo pendiente la visualización del etileno en la aplicación web y se identificaron oportunidades de mejora relacionadas con la accesibilidad, navegación y presentación de información. |
+| Previous Sprint Retrospective Summary | El trabajo mediante GitFlow, Pull Requests y pruebas automatizadas permitió integrar los componentes desarrollados. Sin embargo, se identificaron oportunidades de mejora relacionadas con el uso de Conventional Commits, la revisión de los workflows de despliegue, la documentación de pruebas de aceptación y la organización de las evidencias de implementación. Para el Sprint 3 se plantea fortalecer estas prácticas, atender los resultados de la validación e incorporar mecanismos de trazabilidad mediante Blockchain. |
+| **Sprint Goal & User Stories** | |
+| Sprint 3 Goal | Nuestro enfoque es proporcionar a los propietarios y administradores de restaurantes, así como a los responsables de negocios de distribución de alimentos en frío, una experiencia web que permita localizar productos rápidamente, identificar aquellos próximos a vencer, consultar alertas, visualizar las condiciones de conservación y utilizar la plataforma desde tablets y otros dispositivos. Asimismo, buscamos incorporar un mecanismo de trazabilidad basado en Blockchain que permita registrar y verificar evidencias de conservación de los productos.<br><br>Creemos que esto proporciona una mejor experiencia operativa, facilita la toma de decisiones para reducir mermas y fortalece la confianza en la integridad de los registros de trazabilidad.<br><br>Esto se confirmará cuando los usuarios puedan aplicar filtros combinados, localizar productos mediante la búsqueda global, completar la guía de primer ingreso, consultar información desde tablets y visualizar el etileno y el origen de las alertas. Adicionalmente, se verificará que las evidencias de trazabilidad puedan registrarse en Blockchain, comprobar su integridad y publicarse automáticamente después de una interrupción temporal de la red. |
+| Sprint 3 Velocity | 14 Story Points correspondientes al alcance funcional estimado en el Product Backlog. La estimación de las actividades específicas de Blockchain se encuentra pendiente de formalización. |
+| Sum of Story Points | 14 Story Points correspondientes a las cuatro User Stories funcionales seleccionadas. |
+
+
+**User Stories incluidas en el Sprint 3**
+
+| # | ID | Título | Orden en el Product Backlog | Epic | Story Points | Aporte al Sprint Goal |
+|:-:|---|---|:-:|---|:-:|---|
+| 1 | US14 | Filtrado de productos y lotes | 15 | EP04 | 3 | Facilita la identificación de productos mediante filtros de categoría, vencimiento y nombre. |
+| 2 | US30 | Búsqueda de productos y lotes | 16 | EP04 | 3 | Permite localizar productos mediante una búsqueda global disponible desde la aplicación web. |
+| 3 | US16 | Experiencia accesible para entornos operativos | 27 | EP05 | 5 | Facilita el uso de FreshSense desde tablets y dispositivos utilizados durante las operaciones del negocio. |
+| 4 | US15 | Inducción de nuevos colaboradores | 28 | EP05 | 3 | Permite que los nuevos usuarios conozcan las funcionalidades principales mediante una guía interactiva. |
+| | | **Total** | | | **14** | |
+
+Las historias seleccionadas se relacionan principalmente con las épicas EP04, Gestión de Inventario, Productos y Lotes, y EP05, Experiencia de Usuario y Adopción de la Plataforma.
+
+El alcance implementado de US14 comprende filtros por categoría, vencimiento y nombre. La búsqueda global correspondiente a US30 permite consultar productos, recetas y alertas. Estas funcionalidades se implementan utilizando los datos proporcionados por los servicios existentes.
+
+La selección de estas historias responde a los resultados de las entrevistas de validación y a la necesidad de mejorar la experiencia de los usuarios de ambos segmentos objetivo.
+
+Adicionalmente, se incorpora un conjunto de actividades técnicas relacionadas con Blockchain, cuya formalización como Technical Stories y estimación en Story Points deberá incorporarse al Product Backlog del proyecto.
+
+
+**Mejoras derivadas de las entrevistas de validación**
+
+| Origen | Oportunidad de mejora | Implementación |
+|---|---|---|
+| US06 - Sprint 2 | El etileno no se visualiza en la aplicación web. | Incorporar la visualización de `ethyleneLevel` en el dashboard y en el módulo de monitoreo. |
+| Problemas 1 y 5 | La Landing Page no representa adecuadamente a los segmentos objetivo. | Incorporar imágenes y contenido dirigido a restaurantes y distribuidoras de alimentos en frío. |
+| Problema 2 | Los productos próximos a vencer no se distinguen fácilmente. | Incorporar etiquetas de vencimiento y filtros que faciliten su identificación. |
+| Problema 3 | No existe acceso directo a las alertas desde el inventario. | Incorporar indicadores y enlaces hacia las alertas relacionadas con cada producto. |
+| Problema 4 | Los reportes no destacan los productos con mayor cantidad de descartes. | Incorporar un ranking de productos descartados utilizando el historial de inventario. |
+| Problema 6 | No se identifica fácilmente el sensor asociado a cada lectura. | Mostrar el nombre del dispositivo mediante la información proporcionada por el API. |
+| Problema 7 | Los usuarios tienen dificultades para localizar productos. | Incorporar filtros combinados y búsqueda global. |
+| Problema 8 | La descripción de las alertas no representa correctamente su contenido. | Actualizar la descripción e identificar el origen de cada alerta como Sensor o Inventario. |
+
+
+**Actividades de incorporación de tecnologías emergentes**
+
+| Componente | Actividad | Aporte a la arquitectura |
+|---|---|---|
+| Blockchain Network | Implementación de una red privada Hyperledger Besu con consenso QBFT. | Proporciona una infraestructura distribuida para el registro de evidencias de trazabilidad. |
+| Smart Contracts | Desarrollo del contrato inteligente `FreshSenseTraceability` mediante Solidity. | Permite registrar hashes y metadatos asociados a evidencias de conservación. |
+| Backend Integration | Integración de Spring Boot con Blockchain mediante Web3j. | Permite la comunicación entre los servicios de FreshSense y la red Blockchain. |
+| Transactional Outbox | Persistencia y reintento de evidencias pendientes de publicación. | Fortalece la resiliencia del sistema ante interrupciones del servicio Blockchain. |
+| Traceability Interface | Consulta de lotes, evidencias y resultados de verificación desde Angular. | Facilita el acceso de los usuarios a la información de trazabilidad. |
+| Testing | Pruebas de integración, integridad, recuperación e idempotencia. | Permite verificar el comportamiento de la solución en escenarios normales y de fallo. |
+| Deployment | Configuración del laboratorio Blockchain mediante Docker Compose. | Facilita la ejecución reproducible de los componentes de la arquitectura. |
+
+
+**Aspect Leaders and Collaborators**
+
+Para el Sprint 3 se consideran cinco aspectos principales: Landing Page, Inventory & User Experience, Monitoring, Alerts & Reports, Blockchain & Traceability y Deployment & Testing.
+
+La siguiente matriz presenta una propuesta de distribución de liderazgo y colaboración para el cierre del Sprint, considerando los componentes compartidos de FreshSense y las responsabilidades específicas del curso de Arquitectura de Software Emergentes. La asignación definitiva debe contrastarse con las contribuciones registradas por el equipo.
+
+| Team Member (Last Name, First Name) | GitHub Username | Landing Page | Inventory & User Experience | Monitoring, Alerts & Reports | Blockchain & Traceability | Deployment & Testing |
+|---|---|---|---|---|---|---|
+| Tuesta Marin, Romina | Romimi1 | C | L | C | C | C |
+| Gonzáles Valverde, Carlos | Carlos12324 | C | C | C | L | C |
+| Ramos Calagua, Sebastian | DazzliBoy | C | C | C | C | L |
+| Mostajo Orosco, Maria Fernanda | Mafer-m30 | C | C | L | C | C |
+| Cossar Sánchez, Eduardo | coleeeee-dev | L | C | C | C | C |
+
+**Legend:**
+
+- **L (Leader):** integrante encargado de coordinar el aspecto correspondiente y supervisar la calidad de sus entregables.
+- **C (Collaborator):** integrante que contribuye a las actividades de implementación, revisión, pruebas o documentación del aspecto correspondiente.
+
+La autoría de los commits de implementación se registra de manera independiente en las evidencias de desarrollo y colaboración.
+
+
+#### 7.2.3.2. Sprint Backlog 3
+
+El Sprint Backlog 3 reúne las actividades relacionadas con las mejoras funcionales de FreshSense y la incorporación de Blockchain como tecnología emergente.
+
+Las funcionalidades seleccionadas permiten mejorar el recorrido de los usuarios de ambos segmentos objetivo:
+
+1. Ingresar a la plataforma y conocer sus funcionalidades mediante una guía interactiva.
+2. Consultar el inventario desde computadoras o tablets.
+3. Localizar productos mediante filtros combinados y búsqueda global.
+4. Identificar los productos próximos a vencer y consultar sus alertas.
+5. Revisar las condiciones ambientales y el origen de las lecturas.
+6. Consultar los reportes de productos descartados.
+7. Consultar los lotes y las evidencias registradas mediante Blockchain.
+8. Verificar la integridad y el estado de publicación de las evidencias de trazabilidad.
+
+En el segmento de restaurantes, estas funcionalidades facilitan la identificación de los insumos que deben utilizarse prioritariamente. En el segmento de distribución de alimentos en frío, permiten identificar los productos próximos a vencer y consultar evidencias asociadas a su conservación.
+
+
+**User Stories seleccionadas**
+
+| Orden | User Story ID | Título | Story Points | Segmento objetivo |
+|:-:|---|---|:-:|---|
+| 15 | US14 | Filtrado de productos y lotes | 3 | Ambos segmentos |
+| 16 | US30 | Búsqueda de productos y lotes | 3 | Ambos segmentos |
+| 27 | US16 | Experiencia accesible para entornos operativos | 5 | Ambos segmentos |
+| 28 | US15 | Inducción de nuevos colaboradores | 3 | Ambos segmentos |
+| | | **Total** | **14** | |
+
+
+**Sprint Backlog - Functional Improvements**
+
+La siguiente figura corresponde al tablero de trabajo de las mejoras funcionales compartidas del proyecto FreshSense. En el tablero de origen se registraron las 16 tareas en estado Done.
+
+![Sprint Backlog 3 - Functional Improvements](Assets/sprint3/sprint-backlog-3.png)
+
+*Figura: tablero de las actividades funcionales compartidas de FreshSense durante el Sprint 3.*
+
+La tabla presenta las actividades funcionales documentadas para el proyecto compartido. Las horas corresponden a las estimaciones originales y no representan un nuevo registro de horas trabajadas por los integrantes de Arquitectura.
+
+| User Story ID | User Story Title | Task ID | Task Title | Task Description | Estimation (Hours) | Responsible Aspect | Status |
+|---|---|---|---|---|:-:|---|---|
+| US14 | Filtrado de productos y lotes | T01 | Combined Filters | Implementar filtros combinados por categoría, fecha de vencimiento y nombre del producto. | 4 | Inventory & User Experience | Done |
+| US14 | Filtrado de productos y lotes | T02 | Expiration Labels | Mostrar etiquetas de vencimiento y un mensaje cuando no existan productos que coincidan con los filtros. | 2 | Inventory & User Experience | Done |
+| US30 | Búsqueda de productos y lotes | T03 | Global Search | Implementar búsqueda global de productos, recetas y alertas, incluyendo sugerencias desde el tercer carácter. | 4 | Inventory & User Experience | Done |
+| - | Validation Improvements | T04 | Inventory Alerts | Incorporar indicadores y acceso directo a las alertas desde el inventario. | 2 | Inventory & User Experience | Done |
+| US15 | Inducción de nuevos colaboradores | T05 | First Login Guide | Incorporar una guía interactiva de cinco pasos durante el primer ingreso. | 3 | Inventory & User Experience | Done |
+| US15 | Inducción de nuevos colaboradores | T06 | Restart Guide | Permitir que el usuario vuelva a visualizar la guía desde Configuración. | 1 | Inventory & User Experience | Done |
+| US16 | Experiencia accesible para entornos operativos | T07 | Accessible Interface | Mejorar el contraste y la representación visual de los estados de productos y alertas. | 3 | Inventory & User Experience | Done |
+| US16 | Experiencia accesible para entornos operativos | T08 | Responsive Navigation | Incorporar controles táctiles de 48 px, textos adaptables y navegación desplegable en tablets. | 3 | Inventory & User Experience | Done |
+| US06 | Monitoreo IoT | T09 | Ethylene Monitoring | Mostrar el nivel de etileno en el dashboard y en el módulo de monitoreo web. | 2 | Monitoring, Alerts & Reports | Done |
+| - | Validation Improvements | T10 | Sensor Identification | Mostrar el nombre del sensor asociado a cada lectura. | 2 | Monitoring, Alerts & Reports | Done |
+| - | Validation Improvements | T11 | Waste Ranking | Incorporar un ranking de productos con mayor cantidad de descartes. | 2 | Monitoring, Alerts & Reports | Done |
+| - | Validation Improvements | T12 | Alert Source | Identificar si cada alerta procede de un sensor o del inventario. | 2 | Monitoring, Alerts & Reports | Done |
+| - | Landing Page Improvements | T13 | Target Segment Content | Incorporar imágenes, textos y beneficios dirigidos a restaurantes y distribuidoras de alimentos en frío, junto con el video About-the-Product. | 4 | Landing Page | Done |
+| - | Testing | T14 | Acceptance Tests | Documentar tres escenarios de aceptación por cada historia funcional seleccionada. | 3 | Deployment & Testing | Done |
+| - | Deployment | T15 | CI Workflow Cleanup | Revisar y retirar los workflows de Azure que dejaron de publicar la versión vigente. | 1 | Deployment & Testing | Done según tablero de origen |
+| - | Deployment | T16 | Product Deployment | Publicar la aplicación web en Oracle Cloud y la Landing Page en GitHub Pages. | 3 | Deployment & Testing | Done |
+| | | | | **Total estimado del alcance funcional compartido** | **41** | | |
+
+
+**Sprint Backlog - Blockchain Implementation**
+
+Como parte del alcance específico de Arquitectura de Software Emergentes, se incorporan las siguientes actividades técnicas relacionadas con la implementación de Blockchain.
+
+| Task ID | Task Title | Task Description | Assigned To | Status |
+|---|---|---|---|---|
+| T17 | Private Blockchain Network | Configurar una red privada Hyperledger Besu con consenso QBFT, cuatro validadores y un nodo RPC no validador. | Carlos Gonzáles | Done |
+| T18 | Smart Contract Development | Implementar el contrato inteligente `FreshSenseTraceability` para registrar hashes SHA-256 y metadatos de evidencias. | Carlos Gonzáles | Done |
+| T19 | Web3j Integration | Integrar Spring Boot con los servicios JSON-RPC de Hyperledger Besu mediante Web3j. | Carlos Gonzáles | Done |
+| T20 | Transactional Outbox | Implementar la persistencia de evidencias pendientes y su publicación posterior ante interrupciones de Blockchain. | Carlos Gonzáles | Done |
+| T21 | Traceability Interface | Incorporar la consulta de lotes y evidencias de trazabilidad desde la aplicación Angular del laboratorio. | Blockchain & Traceability | Done |
+| T22 | Integrity Verification | Verificar la coincidencia de hashes locales y registrados en Blockchain, así como la detección de alteraciones. | Blockchain & Traceability | Done |
+| T23 | Automated Testing | Ejecutar pruebas automatizadas Java, Angular y Hardhat, junto con pruebas de integración de los servicios. | Blockchain & Traceability | Done |
+| T24 | Blockchain Local Deployment | Configurar la ejecución de la infraestructura mediante Docker Compose y volúmenes persistentes. | Carlos Gonzáles | Done |
+| T25 | Technical Documentation | Documentar la configuración, servicios, procedimientos de ejecución y evidencias de Blockchain. | Carlos Gonzáles | Done |
+| T26 | Cloud Blockchain Deployment | Publicar y validar la integración de Blockchain con la infraestructura cloud. | Deployment & Testing | To-do |
+| T27 | Physical IoT Integration | Validar el registro de evidencias en Blockchain a partir de lecturas provenientes directamente del dispositivo físico ESP32. | Blockchain & Traceability | To-do |
+
+La asignación de Carlos Gonzáles se sustenta en la autoría del commit de integración de Blockchain. Las actividades cuya autoría individual no se encuentra diferenciada se identifican mediante su aspecto técnico correspondiente.
+
+Las horas y Story Points de las actividades de Blockchain no se incluyen en el total de 41 horas ni en los 14 Story Points del alcance funcional, debido a que corresponden a una ampliación tecnológica cuya estimación debe formalizarse de manera independiente.
+
+Las actividades pendientes de despliegue cloud e integración con el ESP32 físico se mantienen identificadas como trabajo futuro y no se consideran funcionalidades completamente validadas.
+
 
 #### 7.2.3.3. Development Evidence for Sprint Review
 
-##### Implementación de Blockchain para la trazabilidad alimentaria
+Durante el Sprint 3 se incorporaron mejoras orientadas a la experiencia de usuario de FreshSense, la presentación de información operativa y la trazabilidad de los productos perecibles.
 
-Como mejora tecnológica del Sprint 3 de Arquitectura de Software Emergentes, se incorporó un módulo de trazabilidad que permite registrar lotes de alimentos y generar evidencias asociadas a su conservación. Se implementó una red privada Hyperledger Besu 26.11.1 con consenso QBFT, cuatro validadores y un nodo RPC no validador, ejecutados mediante Docker Compose. El contrato inteligente `FreshSenseTraceability`, desarrollado en Solidity, almacena hashes SHA-256 y metadatos de las evidencias; los datos operativos permanecen en MySQL.
+El desarrollo comprende la evolución de los componentes compartidos de FreshSense, como la aplicación web y la Landing Page, y la implementación específica de Blockchain correspondiente al curso de Arquitectura de Software Emergentes.
 
-Spring Boot se integra con la red mediante Web3j y el patrón Transactional Outbox, que conserva las evidencias pendientes de publicación y permite reintentar su envío ante interrupciones del RPC. La aplicación Angular permite consultar lotes, sus evidencias y el resultado de la verificación en cadena.
 
-| Repositorio | Rama | Commit | Aporte |
-|---|---|---|---|
-| [Backend](https://github.com/1ASI0728-2620-9075-ase-G4/Backend) | [feature/besu-private-network](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/tree/feature/besu-private-network) | [9b80208](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/commit/9b80208) | Integración con Besu, red QBFT, persistencia, explorador y scripts de validación y despliegue. |
+##### Application Web Improvements
+
+Las principales funcionalidades incorporadas en la aplicación web son:
+
+- Filtros combinados por categoría, vencimiento y nombre del producto.
+- Búsqueda global de productos, recetas y alertas desde la barra superior.
+- Guía interactiva de cinco pasos durante el primer ingreso.
+- Opción para volver a visualizar la guía desde Configuración.
+- Etiquetas de vencimiento para identificar productos que requieren atención.
+- Mejoras de contraste, navegación responsive y controles táctiles.
+- Acceso directo a las alertas relacionadas con cada producto.
+- Visualización del nivel de etileno en el módulo de monitoreo.
+- Identificación del nombre del sensor asociado a cada lectura.
+- Identificación del origen de las alertas mediante las etiquetas Sensor e Inventario.
+- Ranking de productos con mayor cantidad de descartes.
+- Actualización de textos en español e inglés.
+
+Estas mejoras permiten reducir la complejidad de las tareas operativas y facilitar el acceso a información relevante para propietarios, administradores y colaboradores de restaurantes y negocios de distribución de alimentos en frío.
+
+Los cambios del frontend compartido se registraron en la rama `feature/sprint3-frontend-validacion`, utilizando Conventional Commits para identificar las funcionalidades incorporadas.
+
+
+##### Landing Page Improvements
+
+La Landing Page se actualizó con el propósito de comunicar de manera más clara la propuesta de valor de FreshSense para los segmentos objetivo.
+
+Entre las principales mejoras se encuentran:
+
+- Actualización de la sección Hero.
+- Incorporación de imágenes y textos dirigidos a restaurantes y distribuidoras de alimentos en frío.
+- Presentación del funcionamiento de FreshSense mediante tres pasos.
+- Actualización de los beneficios y planes comerciales.
+- Incorporación del video About-the-Product.
+- Mejoras de navegación en dispositivos móviles.
+- Contenido disponible en español e inglés.
+- Actualización del Call to Action hacia la aplicación web publicada.
+
+
+##### Blockchain Implementation for Food Traceability
+
+Como mejora tecnológica del Sprint 3 de Arquitectura de Software Emergentes, se incorporó un módulo de trazabilidad que permite registrar lotes de alimentos y generar evidencias asociadas a su conservación.
+
+Se implementó una red privada Hyperledger Besu 26.11.1 con consenso QBFT, cuatro validadores y un nodo RPC no validador, ejecutados mediante Docker Compose.
+
+El contrato inteligente `FreshSenseTraceability`, desarrollado en Solidity, almacena hashes SHA-256 y metadatos de las evidencias, mientras que los datos operativos permanecen almacenados en MySQL.
+
+Spring Boot se integra con la red mediante Web3j y el patrón Transactional Outbox, que conserva las evidencias pendientes de publicación y permite reintentar su envío ante interrupciones del RPC.
+
+La aplicación Angular del laboratorio permite consultar los lotes, sus evidencias y el resultado de la verificación en cadena.
+
+Esta decisión arquitectónica permite mantener separados los datos operativos de los mecanismos de verificación de integridad. De esta manera, Blockchain complementa la persistencia tradicional sin reemplazar la base de datos utilizada por los procesos principales del negocio.
+
+El patrón Transactional Outbox permite conservar las evidencias en el almacenamiento local incluso cuando la red Blockchain no se encuentra disponible, evitando que una interrupción temporal impida registrar la operación correspondiente.
+
+
+##### Development Commits
+
+La siguiente tabla presenta los commits asociados a las mejoras funcionales compartidas de FreshSense y a la implementación específica de Blockchain.
+
+Los identificadores US39 presentes en los mensajes originales de commit corresponden a la nomenclatura del informe de IoT. Para Arquitectura, la búsqueda global se relaciona con US30.
+
+| Repository | Branch | Commit ID | Commit Message | Commit Message Body / Contribution | Committed on (Date) |
+|---|---|---|---|---|---|
+| [Frontend](https://github.com/1ASI0572-2620-8725/Frontend) | feature/sprint3-frontend-validacion | [716b381](https://github.com/1ASI0572-2620-8725/Frontend/commit/716b381) | feat(i18n): agrega textos en español e inglés para las mejoras del Sprint 3 | Incorpora claves de traducción para búsqueda, onboarding, inventario, alertas, etileno y reportes. | 01/12/2026 |
+| [Frontend](https://github.com/1ASI0572-2620-8725/Frontend) | feature/sprint3-frontend-validacion | [7969711](https://github.com/1ASI0572-2620-8725/Frontend/commit/7969711) | feat(ui): contraste WCAG AA, áreas táctiles de 48 px y textos largos para tablets (US16) | Mejora el contraste visual y las dimensiones de los controles táctiles. | 01/12/2026 |
+| [Frontend](https://github.com/1ASI0572-2620-8725/Frontend) | feature/sprint3-frontend-validacion | [79c0070](https://github.com/1ASI0572-2620-8725/Frontend/commit/79c0070) | feat(search): agrega búsqueda global de productos, recetas y alertas (US39) | Incorpora `GlobalSearchComponent` y sugerencias desde el tercer carácter. | 01/12/2026 |
+| [Frontend](https://github.com/1ASI0572-2620-8725/Frontend) | feature/sprint3-frontend-validacion | [7a506d2](https://github.com/1ASI0572-2620-8725/Frontend/commit/7a506d2) | feat(onboarding): agrega guía de primer ingreso y opción para volver a verla (US15) | Incorpora `OnboardingService` y `OnboardingComponent` con una guía de cinco pasos. | 01/12/2026 |
+| [Frontend](https://github.com/1ASI0572-2620-8725/Frontend) | feature/sprint3-frontend-validacion | [c3aa01c](https://github.com/1ASI0572-2620-8725/Frontend/commit/c3aa01c) | feat(layout): menú desplegable en tablet y celular, con buscador y guía en la barra superior (US16) | Mejora la navegación responsive de la aplicación web. | 01/12/2026 |
+| [Frontend](https://github.com/1ASI0572-2620-8725/Frontend) | feature/sprint3-frontend-validacion | [e8b3ff4](https://github.com/1ASI0572-2620-8725/Frontend/commit/e8b3ff4) | feat(inventory): filtros por vencimiento, orden y etiquetas de productos por vencer (US14) | Incorpora filtros combinados, etiquetas de vencimiento y acceso a las alertas desde el inventario. | 01/12/2026 |
+| [Frontend](https://github.com/1ASI0572-2620-8725/Frontend) | feature/sprint3-frontend-validacion | [843393e](https://github.com/1ASI0572-2620-8725/Frontend/commit/843393e) | feat(alerts): muestra el origen Sensor o Inventario de cada alerta y filtra desde la URL | Actualiza la descripción de las alertas y su clasificación según el origen. | 01/12/2026 |
+| [Frontend](https://github.com/1ASI0572-2620-8725/Frontend) | feature/sprint3-frontend-validacion | [66824de](https://github.com/1ASI0572-2620-8725/Frontend/commit/66824de) | feat(monitoring): muestra el etileno y el nombre del sensor en monitoreo y dashboard | Incorpora la tarjeta de etileno y la identificación de dispositivos. | 01/12/2026 |
+| [Frontend](https://github.com/1ASI0572-2620-8725/Frontend) | feature/sprint3-frontend-validacion | [223cbea](https://github.com/1ASI0572-2620-8725/Frontend/commit/223cbea) | feat(reports): agrega ranking de productos más descartados y corrige el signo de mejora | Incorpora el ranking de descartes utilizando el historial de inventario. | 01/12/2026 |
+| [landing-page-V2](https://github.com/1ASI0572-2620-8725/landing-page-V2) | main | [45289cf](https://github.com/1ASI0572-2620-8725/landing-page-V2/commit/45289cf) | upload: first commit | Publica la nueva Landing Page con contenido por segmento, beneficios, planes y video About-the-Product. | 01/12/2026 |
+| [Backend](https://github.com/1ASI0728-2620-9075-ase-G4/Backend) | [feature/besu-private-network](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/tree/feature/besu-private-network) | [9b80208](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/commit/9b80208) | feat(blockchain): implement persistent Hyperledger Besu QBFT network | Integración con Besu, red QBFT, persistencia, explorador y scripts de validación y despliegue. | 23/11/2026 (UTC) |
+
+Los repositorios compartidos de la aplicación móvil, el Edge API y el sistema embebido mantienen las funcionalidades desarrolladas durante el Sprint 2.
+
+En Arquitectura de Software Emergentes, el backend incorpora adicionalmente las funcionalidades de integración y trazabilidad mediante Blockchain.
+
 
 #### 7.2.3.4. Testing Suite Evidence for Sprint Review
 
-##### Pruebas de integración Blockchain
+Durante el Sprint 3 se consideran dos enfoques de validación complementarios. El primero comprende las pruebas de aceptación de las funcionalidades incorporadas en la aplicación web compartida de FreshSense. El segundo comprende las pruebas automatizadas y de integración correspondientes a la implementación de Blockchain.
 
-El 3 de diciembre de 2026 se recuperó el laboratorio local y se comprobó el funcionamiento de la cadena original. En el reporte de ejecución se registraron 89 pruebas automatizadas aprobadas, distribuidas en 55 pruebas Java, 12 Angular y 22 Hardhat, además de la prueba de integración (smoke) de los servicios.
+Las pruebas permiten verificar tanto el comportamiento funcional de la solución como la integridad, persistencia y recuperación de las evidencias de trazabilidad.
+
+
+##### Acceptance Tests - Functional Improvements
+
+Las pruebas de aceptación se documentan mediante escenarios Gherkin relacionados con las cuatro historias funcionales seleccionadas para el Sprint.
+
+| User Story ID | Historia | Escenarios | Componente evaluado |
+|---|---|:-:|---|
+| US14 | Filtrado de productos y lotes | 3 | Inventory |
+| US30 | Búsqueda de productos y lotes | 3 | Global Search |
+| US15 | Inducción de nuevos colaboradores | 3 | Onboarding |
+| US16 | Experiencia accesible para entornos operativos | 3 | Responsive Web Application |
+| | **Total** | **12** | |
+
+Los siguientes escenarios se adaptaron a la nomenclatura del Product Backlog de Arquitectura de Software Emergentes, utilizando como base las pruebas documentadas para los componentes compartidos de FreshSense.
+
+
+**US14 - Filtrado de productos y lotes**
+
+```gherkin
+Feature: US14 - Product and inventory filtering
+
+  Scenario: Apply combined filters
+    Given the user selects the category "Verduras"
+    And selects the expiration filter "Vencen en 3 dias o menos"
+    When the inventory filters are applied
+    Then only products matching both conditions are displayed
+    And the system displays the number of matching products
+
+  Scenario: Remove an active filter
+    Given the inventory is filtered by category, expiration date and name
+    When the user removes the category filter
+    Then the inventory displays products matching the remaining filters
+
+  Scenario: No matching products
+    Given no products match the selected filters
+    When the filters are applied
+    Then the system displays a message indicating that no products match
+    And the complete inventory is not displayed
+```
+
+
+**US30 - Búsqueda de productos y lotes**
+
+```gherkin
+Feature: US30 - Global product search
+
+  Scenario: Search for an inventory product
+    Given the user enters "Lomo" in the global search field
+    When the system processes the search
+    Then matching products are displayed with their available information
+    And selecting a product opens the corresponding filtered inventory
+
+  Scenario: Display search suggestions
+    Given the user enters at least three characters
+    When the search field processes the input
+    Then the system displays matching products, recipes and alerts
+    And the suggestions are grouped by type
+
+  Scenario: No matching search results
+    Given the search text does not match products, recipes or alerts in the account
+    When the search is executed
+    Then the system displays a no-results message
+    And information belonging to other accounts is not displayed
+```
+
+
+**US15 - Inducción de nuevos colaboradores**
+
+```gherkin
+Feature: US15 - User onboarding
+
+  Scenario: First login
+    Given a user accesses FreshSense for the first time
+    When the main dashboard is displayed
+    Then the system presents a step-by-step onboarding guide
+    And the guide explains monitoring, alerts and inventory operations
+
+  Scenario: Restart the onboarding guide
+    Given the user previously skipped the onboarding guide
+    When the user selects the option to display the guide again
+    Then the guide starts from its first step
+    And the user's operational information is preserved
+
+  Scenario: Subsequent login
+    Given the user previously completed or skipped the onboarding guide
+    When the user logs into the application again
+    Then the dashboard is displayed directly
+    And the onboarding guide does not interrupt normal operation
+```
+
+
+**US16 - Experiencia accesible para entornos operativos**
+
+```gherkin
+Feature: US16 - Accessible operational interface
+
+  Scenario: Read inventory information on a tablet
+    Given a user opens the inventory using a tablet
+    When the user reviews products and alerts
+    Then the product status is identifiable through text and color
+    And the interface follows the established contrast guidelines
+
+  Scenario: Interact with touch controls
+    Given the user needs to open the navigation menu or perform an action
+    When the corresponding touch control is selected
+    Then the control provides a touch area of at least 48 pixels
+    And the requested action is performed
+
+  Scenario: Display long product names
+    Given a product name exceeds the available screen width
+    When the inventory is displayed on a tablet
+    Then the product name wraps within the available space
+    And the quantity, expiration label and action controls remain visible
+```
+
+
+##### Functional Acceptance Test Results
+
+Los resultados siguientes corresponden a la verificación funcional documentada en el informe de origen de los componentes compartidos de FreshSense.
+
+| User Story | Scenario 1 | Scenario 2 | Scenario 3 | Evidence |
+|---|---|---|---|---|
+| US14 | Cumple | Cumple | Cumple | Capturas de etiquetas y filtros del inventario. |
+| US30 | Cumple | Cumple | Cumple | Captura de la búsqueda global, identificada como US39 en el informe de origen. |
+| US15 | Cumple | Cumple | Cumple | Capturas de la guía de primer ingreso y de Configuración. |
+| US16 | Cumple | Cumple | Cumple | Captura del inventario en tablet. |
+
+Los escenarios anteriores corresponden a pruebas de aceptación funcional documentadas en Gherkin. No se contabilizan como pruebas automatizadas adicionales de Blockchain.
+
+La comprobación independiente de cada escenario y de los requisitos cuantitativos de accesibilidad requiere conservar los registros de ejecución correspondientes.
+
+
+##### Blockchain Automated Testing
+
+El 3 de diciembre de 2026 se recuperó el laboratorio local y se comprobó el funcionamiento de la cadena original.
+
+En el reporte de ejecución se registraron 89 pruebas automatizadas aprobadas, distribuidas en 55 pruebas Java, 12 Angular y 22 Hardhat, además de una prueba de integración (smoke test) de los servicios.
+
+| Testing Technology | Passed Tests | Scope |
+|---|:-:|---|
+| Java | 55 | Comportamiento de los componentes del backend y servicios de integración. |
+| Angular | 12 | Comportamiento de los componentes de la aplicación web del laboratorio. |
+| Hardhat | 22 | Comportamiento y validación del contrato inteligente. |
+| **Total** | **89** | **Pruebas automatizadas registradas como aprobadas.** |
+
+Adicionalmente, se evaluaron los siguientes escenarios de integración:
 
 | Escenario de validación | Resultado |
 |---|---|
 | Registro de lote y temperatura crítica con Besu disponible | Evidencias confirmadas en los bloques 1577 y 1578. |
-| Indisponibilidad temporal de Besu | Login operativo; dos evidencias conservadas en MySQL con estado `RETRYABLE_FAILURE`, error `RPC_UNAVAILABLE` y sin hash de transacción. |
+| Indisponibilidad temporal de Besu | Login operativo y dos evidencias conservadas en MySQL con estado `RETRYABLE_FAILURE`, error `RPC_UNAVAILABLE` y sin hash de transacción. |
 | Recuperación de la conexión | Publicación automática de las dos evidencias pendientes en los bloques 1580 y 1584. |
-| Integridad e idempotencia | Los cuatro hashes SHA-256 locales coinciden con los registrados en cadena y existe un solo evento por evidencia; el reporte de ejecución también registra el rechazo de un digest alterado. |
-| Persistencia del historial | Se conservaron el despliegue original y los recibos históricos; se verificó el hash del bloque 328. |
+| Integridad e idempotencia | Los cuatro hashes SHA-256 locales coinciden con los registrados en cadena y existe un solo evento por evidencia. El reporte de ejecución también registra el rechazo de un digest alterado. |
+| Persistencia del historial | Se conservaron el despliegue original y los recibos históricos. Asimismo, se verificó el hash del bloque 328. |
 
-Los resultados del anclaje, los hashes, los estados durante el corte y la composición de la red se encuentran en el [registro JSON de la validación](Assets/sprint3/blockchain/blockchain-resultados.json). Las pruebas de temperatura se realizaron con lecturas sintéticas de 13,75 °C, superiores al umbral crítico de 12 °C de la regla evaluada. La validación integral con el dispositivo físico ESP32 permanece pendiente.
+Los resultados del anclaje, los hashes, los estados durante el corte y la composición de la red se encuentran en el [registro JSON de la validación](Assets/sprint3/blockchain/blockchain-resultados.json).
+
+Las pruebas de temperatura se realizaron utilizando lecturas sintéticas de 13,75 °C, superiores al umbral crítico de 12 °C de la regla evaluada.
+
+La validación integral con el dispositivo físico ESP32 permanece pendiente.
+
+
+##### Testing Repository Evidence
+
+| Repository | Branch | Commit ID | Contribution |
+|---|---|---|---|
+| [Frontend compartido](https://github.com/1ASI0572-2620-8725/Frontend) | feature/sprint3-frontend-validacion | [79c0070](https://github.com/1ASI0572-2620-8725/Frontend/commit/79c0070), [7a506d2](https://github.com/1ASI0572-2620-8725/Frontend/commit/7a506d2), [e8b3ff4](https://github.com/1ASI0572-2620-8725/Frontend/commit/e8b3ff4), [7969711](https://github.com/1ASI0572-2620-8725/Frontend/commit/7969711) | Implementaciones relacionadas con los escenarios funcionales de aceptación. |
+| [Backend](https://github.com/1ASI0728-2620-9075-ase-G4/Backend) | feature/besu-private-network | [9b80208](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/commit/9b80208) | Integración de Blockchain y scripts de validación asociados. |
+
+Los commits del frontend corresponden a evidencia de implementación de las funcionalidades evaluadas y no a commits independientes de automatización de pruebas.
+
 
 #### 7.2.3.5. Execution Evidence for Sprint Review
 
-##### Ejecución de la trazabilidad Blockchain
+Al cierre del Sprint 3, FreshSense incorpora mejoras relacionadas con la experiencia de usuario, el monitoreo de las condiciones de conservación y la consulta de información relevante para los segmentos objetivo.
 
-Desde la aplicación web se consultaron los lotes `SPRINT3-ON-D0A2FF6A` y `SPRINT3-OFF-D0A2FF6A`, creados con la red disponible y durante una interrupción, respectivamente.
+Asimismo, el laboratorio local de Arquitectura de Software Emergentes permite consultar evidencias de trazabilidad y verificar su integridad mediante Blockchain.
+
+Las evidencias de ejecución se presentan diferenciando la aplicación web compartida publicada, la Landing Page y el entorno local de Blockchain.
+
+
+##### Web Application
+
+Las siguientes capturas corresponden a la aplicación web compartida de FreshSense publicada en:
+
+https://137-131-253-18.sslip.io
+
+**Inventory Expiration Labels**
+
+![Inventory Expiration Labels](Assets/sprint3/execution/web-inventario-etiquetas.png)
+
+*Figura: inventario con las etiquetas Vencido, Vence hoy y Próximo a vencer, junto con los indicadores de alertas asociados a los productos.*
+
+La funcionalidad permite identificar rápidamente los productos que requieren atención prioritaria y facilita la rotación de inventario.
+
+
+**Combined Inventory Filters**
+
+![Combined Inventory Filters](Assets/sprint3/execution/web-inventario-filtros.png)
+
+*Figura: aplicación de filtros combinados por categoría y vencimiento.*
+
+Los usuarios pueden combinar diferentes criterios para localizar los productos que requieren atención, facilitando las operaciones de almacenamiento, preparación y distribución.
+
+
+**Global Search**
+
+![Global Search](Assets/sprint3/execution/web-busqueda.png)
+
+*Figura: búsqueda global con resultados agrupados por inventario, recetas y alertas.*
+
+La búsqueda global permite acceder a información relevante desde la barra superior de la aplicación, sin necesidad de navegar previamente hacia cada módulo.
+
+
+**First Login Onboarding**
+
+![First Login Onboarding](Assets/sprint3/execution/web-onboarding.png)
+
+*Figura: guía interactiva de primer ingreso, compuesta por cinco pasos.*
+
+Esta funcionalidad facilita la incorporación de nuevos colaboradores y presenta las principales operaciones disponibles en FreshSense.
+
+
+**Restart Onboarding Guide**
+
+![Restart Onboarding Guide](Assets/sprint3/execution/web-guia-configuracion.png)
+
+*Figura: opción para volver a visualizar la guía desde Configuración.*
+
+El usuario puede consultar nuevamente la guía sin modificar su información operativa.
+
+
+**Responsive Inventory Interface**
+
+![Responsive Inventory Interface](Assets/sprint3/execution/web-inventario-tablet.png)
+
+*Figura: visualización del inventario en una pantalla con dimensiones de tablet.*
+
+La interfaz se adapta a las dimensiones del dispositivo y proporciona controles que facilitan el uso de FreshSense durante las actividades operativas del negocio.
+
+
+**Alert Source Identification**
+
+![Alert Source Identification](Assets/sprint3/execution/web-alertas.png)
+
+*Figura: alertas identificadas según su origen, incluyendo alertas asociadas al inventario.*
+
+La clasificación permite distinguir si una alerta se origina por las condiciones detectadas por un sensor o por situaciones relacionadas con el inventario.
+
+
+**Ethylene Monitoring**
+
+![Ethylene Monitoring](Assets/sprint3/execution/web-monitoreo.png)
+
+*Figura: visualización de temperatura, humedad y etileno, incluyendo la identificación del sensor asociado.*
+
+La incorporación del etileno complementa el monitoreo ambiental y proporciona información adicional sobre las condiciones de conservación de los productos.
+
+
+**Waste Reports**
+
+![Waste Reports](Assets/sprint3/execution/web-reportes.png)
+
+*Figura: ranking de productos con mayor cantidad de descartes e historial de consumo.*
+
+Esta funcionalidad facilita la identificación de productos que generan mayores mermas y proporciona información para apoyar las decisiones de compra, almacenamiento y rotación del inventario.
+
+
+##### Landing Page
+
+La nueva versión de la Landing Page se encuentra publicada mediante GitHub Pages:
+
+https://1asi0572-2620-8725.github.io/landing-page-V2/
+
+La navegación incluye las secciones Inicio, Nosotros, Sectores, Beneficios, Planes, Testimonios, Contacto y la selección del idioma.
+
+El Call to Action Empezar dirige al usuario hacia la aplicación web publicada, mientras que la opción Ver demo permite acceder al video About-the-Product.
+
+
+**Hero Section**
+
+![Landing Page Hero](Assets/landing-heroV2.png)
+
+*Figura: sección principal de la Landing Page orientada a restaurantes y negocios de distribución de alimentos en frío.*
+
+
+**How FreshSense Works**
+
+![How FreshSense Works](Assets/landing-como-funcionaV2.png)
+
+*Figura: presentación del funcionamiento de FreshSense mediante la instalación del sensor, visualización de datos y generación de alertas.*
+
+
+**Target Segments**
+
+![Target Segments](Assets/landing-segmentosV2.png)
+
+*Figura: sección Pensado para tu negocio, con contenido diferenciado para restaurantes y distribuidoras de alimentos en frío.*
+
+
+**Benefits**
+
+![Landing Page Benefits](Assets/landing-beneficiosV2.png)
+
+*Figura: presentación de los principales beneficios operativos de FreshSense para los segmentos objetivo.*
+
+
+**Subscription Plans**
+
+![Subscription Plans](Assets/landing-planesV2.png)
+
+*Figura: presentación de los planes Basic, Standard y Premium.*
+
+
+**About-the-Product Video**
+
+![About-the-Product Video](Assets/landing-videoV2.png)
+
+*Figura: video About-the-Product incorporado en la Landing Page.*
+
+El video permite comunicar las funcionalidades de FreshSense y proporcionar una explicación del valor que ofrece la solución a los segmentos objetivo.
+
+
+##### Blockchain Traceability Execution
+
+Como parte de la implementación específica de Arquitectura de Software Emergentes, se validó la ejecución del módulo de trazabilidad mediante Blockchain en un entorno local.
+
+Desde la aplicación web del laboratorio se consultaron los lotes `SPRINT3-ON-D0A2FF6A` y `SPRINT3-OFF-D0A2FF6A`, creados con la red disponible y durante una interrupción, respectivamente.
 
 <figure style="margin:1.5em 0;text-align:center">
 <img src="Assets/sprint3/blockchain/blockchain-trazabilidad-lotes.png" alt="Lotes registrados en el módulo de trazabilidad de FreshSense." style="max-width:100%;height:auto"/>
 <figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Lotes registrados en el módulo de trazabilidad de FreshSense.</em></figcaption>
 </figure>
 
-El registro de lote fue confirmado en el bloque 1577. La lectura crítica simulada de 13,75 °C fue confirmada en el bloque 1578. La aplicación muestra la coincidencia del hash local, la confirmación de publicación y la verificación en cadena.
+El registro de lote fue confirmado en el bloque 1577. La lectura crítica simulada de 13,75 °C fue confirmada en el bloque 1578.
+
+La aplicación muestra la coincidencia del hash local, la confirmación de publicación y la verificación en cadena.
 
 <figure style="margin:1.5em 0;text-align:center">
 <img src="Assets/sprint3/blockchain/blockchain-temperatura-critica.png" alt="Evidencia de temperatura crítica simulada verificada en el bloque 1578." style="max-width:100%;height:auto"/>
 <figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Evidencia de temperatura crítica simulada verificada en el bloque 1578.</em></figcaption>
 </figure>
 
-Tras restablecer la red, el mecanismo Outbox publicó automáticamente el registro del segundo lote y su lectura crítica, confirmados en los bloques 1580 y 1584. La transacción correspondiente a la temperatura crítica recuperada se comprobó también mediante el explorador QBFT.
+Tras restablecer la red, el mecanismo Transactional Outbox publicó automáticamente el registro del segundo lote y su lectura crítica, confirmados en los bloques 1580 y 1584.
+
+La transacción correspondiente a la temperatura crítica recuperada se comprobó también mediante el explorador QBFT.
 
 <figure style="margin:1.5em 0;text-align:center">
 <img src="Assets/sprint3/blockchain/blockchain-recuperacion-outbox.png" alt="Verificación de la evidencia de temperatura crítica recuperada en el bloque 1584." style="max-width:100%;height:auto"/>
@@ -5687,13 +6265,73 @@ Tras restablecer la red, el mecanismo Outbox publicó automáticamente el regist
 <figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Transacción exitosa del bloque 1584, con un evento registrado en el contrato inteligente.</em></figcaption>
 </figure>
 
-**Evidencias complementarias:** [registro de lote confirmado en el bloque 1577](Assets/sprint3/blockchain/blockchain-registro-lote.png) y [registro de lote recuperado en el bloque 1580](Assets/sprint3/blockchain/blockchain-lote-recuperado.png).
+**Evidencias complementarias:**
+
+- [Registro de lote confirmado en el bloque 1577](Assets/sprint3/blockchain/blockchain-registro-lote.png).
+- [Registro de lote recuperado en el bloque 1580](Assets/sprint3/blockchain/blockchain-lote-recuperado.png).
+- [Registro JSON de los resultados de validación](Assets/sprint3/blockchain/blockchain-resultados.json).
+
+Los resultados documentados demuestran que el mecanismo de trazabilidad permite verificar la integridad de las evidencias y recuperar operaciones pendientes ante interrupciones temporales de la red Blockchain.
+
+Esta validación corresponde al laboratorio local y utiliza lecturas sintéticas para los escenarios de temperatura crítica. No representa una validación integral con el dispositivo físico ni con el entorno cloud.
+
 
 #### 7.2.3.6. Services Documentation Evidence for Sprint Review
 
-##### Servicio de consulta de anclaje Blockchain
+Durante el Sprint 3 se utilizaron los servicios REST existentes para implementar las mejoras funcionales de la aplicación web.
 
-El Backend API expone el endpoint autenticado `GET /api/traceability/evidences/{evidenceId}/anchoring`, que permite consultar el estado de publicación, la integridad local, la verificación en cadena y los datos de anclaje, como Chain ID, dirección del contrato, hash de transacción y bloque.
+Adicionalmente, se incorporaron servicios relacionados con la consulta y verificación de evidencias de trazabilidad mediante Blockchain en el backend específico de Arquitectura de Software Emergentes.
+
+
+##### Existing REST API Services
+
+Las funcionalidades de búsqueda, inventario, alertas, monitoreo y reportes utilizan los endpoints previamente documentados durante el Sprint 2.
+
+La documentación OpenAPI del backend compartido de FreshSense se encuentra publicada en:
+
+https://137-131-253-18.sslip.io/swagger-ui/index.html
+
+| Functionality | Endpoint | HTTP Method | Purpose |
+|---|---|---|---|
+| Global Search - US30 | `/api/products` | GET | Obtener productos disponibles para la búsqueda global. |
+| Global Search - US30 | `/api/recipes` | GET | Obtener las recetas disponibles para la búsqueda global. |
+| Global Search - US30 | `/api/alerts` | GET | Obtener las alertas disponibles para la búsqueda global. |
+| Inventory Filtering - US14 | `/api/products` | GET | Obtener los productos y sus atributos de categoría, nombre y fecha de vencimiento. |
+| Inventory Alerts | `/api/alerts` | GET | Consultar las alertas relacionadas con los productos. |
+| Sensor Identification | `/api/devices` | GET | Obtener los dispositivos registrados y sus nombres. |
+| Latest Monitoring Data | `/api/monitoring/latest` | GET | Consultar las lecturas recientes de los dispositivos. |
+| Ethylene Monitoring | `/api/monitoring` | GET | Consultar los registros ambientales y el nivel de etileno. |
+| Waste Reports | `/api/history` | GET | Obtener el historial de operaciones y calcular el ranking de productos descartados mediante las acciones `DISCARDED`. |
+
+La utilización de estos servicios permite reutilizar las funcionalidades existentes del backend y mantener la separación de responsabilidades entre la presentación de información y los procesos del negocio.
+
+
+##### Blockchain Anchoring Service
+
+El Backend API específico de Arquitectura de Software Emergentes expone el siguiente endpoint autenticado:
+
+`GET /api/traceability/evidences/{evidenceId}/anchoring`
+
+Este servicio permite consultar el estado de publicación de una evidencia de trazabilidad, su integridad local, el resultado de la verificación en cadena y los datos asociados al anclaje en Blockchain.
+
+| Attribute | Description |
+|---|---|
+| HTTP Method | GET |
+| Endpoint | `/api/traceability/evidences/{evidenceId}/anchoring` |
+| Authentication | Requiere autenticación. |
+| Path Parameter | `evidenceId`: identificador de la evidencia de trazabilidad. |
+| Purpose | Consultar el estado de publicación, integridad y verificación de una evidencia. |
+| Blockchain Metadata | Chain ID, dirección del contrato inteligente, hash de transacción y número de bloque. |
+| Local Documentation | `http://localhost:8080/swagger-ui/index.html` |
+
+**Example Request**
+
+```http
+GET /api/traceability/evidences/{evidenceId}/anchoring
+Authorization: Bearer <access-token>
+```
+
+La respuesta proporciona información que permite determinar si la evidencia ha sido publicada correctamente, si coincide con el registro local y si su integridad puede verificarse mediante Blockchain.
 
 <figure style="margin:1.5em 0;text-align:center">
 <img src="Assets/sprint3/blockchain/blockchain-swagger-api.png" alt="Especificación OpenAPI del endpoint de consulta de anclaje de evidencias." style="max-width:100%;height:auto"/>
@@ -5702,27 +6340,233 @@ El Backend API expone el endpoint autenticado `GET /api/traceability/evidences/{
 
 La documentación técnica y los procedimientos de arranque se encuentran en [BESU_LOCAL.md](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/blob/feature/besu-private-network/blockchain/besu/BESU_LOCAL.md).
 
+| Repository | Branch | Commit ID | Documentation Contribution |
+|---|---|---|---|
+| [Backend](https://github.com/1ASI0728-2620-9075-ase-G4/Backend) | feature/besu-private-network | [9b80208](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/commit/9b80208) | Documentación técnica de Blockchain, integración con el backend y procedimientos de configuración y ejecución. |
+
+Los servicios específicos de Blockchain se encuentran validados en el entorno local. Su disponibilidad en la infraestructura cloud permanece pendiente.
+
+
 #### 7.2.3.7. Software Deployment Evidence for Sprint Review
 
-##### Despliegue local de la red Blockchain
+Durante el Sprint 3 se consideran dos entornos de ejecución. El primero corresponde a los productos digitales compartidos de FreshSense, publicados mediante GitHub Pages y Oracle Cloud Infrastructure. El segundo corresponde al laboratorio local utilizado para la implementación y validación de Blockchain.
 
-La infraestructura Blockchain se desplegó localmente mediante Docker Compose, conservando el historial de la cadena y el contrato inteligente en volúmenes persistentes e identidades de red protegidas. El laboratorio utiliza Hyperledger Besu 26.11.1, Chain ID `53105` y cuatro validadores QBFT en un mismo equipo. El explorador permite consultar los bloques y las transacciones registradas.
+Esta separación permite distinguir las funcionalidades disponibles en el entorno publicado de aquellas que corresponden a la ampliación tecnológica de Arquitectura de Software Emergentes.
+
+
+##### Deployment Overview
+
+| Product | Platform | URL / Distribution | Deployment Status |
+|---|---|---|---|
+| Landing Page | GitHub Pages | https://1asi0572-2620-8725.github.io/landing-page-V2/ | Published |
+| Shared Web Application | Oracle Cloud Infrastructure + Caddy | https://137-131-253-18.sslip.io | Published |
+| Shared REST API | Oracle Cloud Infrastructure + Caddy | https://137-131-253-18.sslip.io/api | Published - Sprint 2 version |
+| Shared API Documentation | Swagger UI | https://137-131-253-18.sslip.io/swagger-ui/index.html | Published |
+| Mobile Application | GitHub Releases | https://github.com/1ASI0572-2620-8725/Mobile-App/releases | Sprint 2 version |
+| Edge API | Local Network / Docker | `http://<IP_PC>:5000` | Sprint 2 version |
+| Embedded Application | ESP32 / Arduino IDE | Physical Device | Sprint 2 version |
+| Blockchain Network | Docker Compose / Hyperledger Besu | `http://127.0.0.1:8855` | Local Deployment |
+| Blockchain Explorer | Local Blockchain Infrastructure | `http://127.0.0.1:25000` | Local Deployment |
+| Blockchain Backend Integration | Spring Boot / Web3j | `http://localhost:8080` | Local Deployment |
+| Traceability Web Application | Angular | `http://localhost:4200` | Local Deployment |
+
+
+##### Landing Page Deployment
+
+La Landing Page actualizada se publicó desde el repositorio `landing-page-V2`, rama `main`, mediante el commit `45289cf` del 1 de diciembre de 2026.
+
+GitHub Pages ejecutó el workflow `pages build and deployment`, registrando una ejecución exitosa según la evidencia del proyecto compartido.
+
+El sitio se encuentra disponible en:
+
+https://1asi0572-2620-8725.github.io/landing-page-V2/
+
+El Call to Action Empezar dirige al usuario hacia:
+
+https://137-131-253-18.sslip.io/login
+
+![Landing Page GitHub Pages Deployment](Assets/sprint3/deployment/landing-github-pages.png)
+
+*Figura: ejecución exitosa del workflow de despliegue de la Landing Page mediante GitHub Pages.*
+
+
+##### Web Application Deployment
+
+Las mejoras funcionales de la aplicación Angular se desarrollaron en la rama `feature/sprint3-frontend-validacion`.
+
+Según la documentación del proyecto compartido, los cambios se integraron mediante Pull Request y se publicaron en el entorno de Oracle Cloud Infrastructure.
+
+Para generar los archivos de producción se utiliza el siguiente comando:
+
+```bash
+npm run build -- --configuration=production
+```
+
+La configuración de producción utiliza como dirección del API:
+
+```text
+https://137-131-253-18.sslip.io/api
+```
+
+La aplicación web y el backend compartido se publican mediante el mismo dominio, utilizando Caddy como proxy inverso y proveedor de certificados HTTPS.
+
+Esta configuración permite mantener la comunicación entre el frontend y los servicios REST mediante conexiones seguras.
+
+
+##### Blockchain Local Deployment
+
+La infraestructura Blockchain se desplegó localmente mediante Docker Compose, conservando el historial de la cadena y el contrato inteligente en volúmenes persistentes e identidades de red protegidas.
+
+El laboratorio utiliza Hyperledger Besu 26.11.1, Chain ID `53105` y cuatro validadores QBFT ejecutados en un mismo equipo.
+
+Adicionalmente, se dispone de un nodo RPC no validador para la comunicación con el backend y de un explorador que permite consultar los bloques y las transacciones registradas.
+
+| Component | Technology | Responsibility |
+|---|---|---|
+| Validator Nodes | Hyperledger Besu | Participar en el consenso QBFT y validar bloques. |
+| RPC Node | Hyperledger Besu JSON-RPC | Proporcionar una interfaz de comunicación para el backend. |
+| Smart Contract | Solidity | Registrar hashes y metadatos de evidencias de trazabilidad. |
+| Backend Integration | Spring Boot / Web3j | Gestionar la comunicación con la red Blockchain. |
+| Operational Database | MySQL | Conservar la información operativa y las evidencias pendientes. |
+| Transactional Outbox | Backend Persistence Mechanism | Permitir el reintento de publicación ante interrupciones. |
+| Traceability Interface | Angular | Consultar lotes y resultados de verificación. |
+| Container Orchestration | Docker Compose | Configurar y ejecutar los componentes del laboratorio local. |
 
 <figure style="margin:1.5em 0;text-align:center">
 <img src="Assets/sprint3/blockchain/blockchain-explorer-qbft.png" alt="Explorador QBFT de FreshSense: cadena 53105, altura 1729 y cuatro validadores activos." style="max-width:100%;height:auto"/>
 <figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Explorador QBFT de FreshSense: cadena 53105, altura 1729 y cuatro validadores activos.</em></figcaption>
 </figure>
 
-| Recurso | Dirección o identificador local |
+| Resource | Local Address or Identifier |
 |---|---|
-| Aplicación web | `http://localhost:4200` |
+| Web Application | `http://localhost:4200` |
 | Backend API | `http://localhost:8080` |
 | Besu JSON-RPC | `http://127.0.0.1:8855` |
-| Explorador QBFT | `http://127.0.0.1:25000` |
-| Contrato inteligente | `0x0b5E56D7cB84eC479428c8B1BaBd25BD9957fCE3` |
-| Bloque de despliegue del contrato | 28 |
+| QBFT Explorer | `http://127.0.0.1:25000` |
+| Chain ID | `53105` |
+| Smart Contract | `0x0b5E56D7cB84eC479428c8B1BaBd25BD9957fCE3` |
+| Contract Deployment Block | 28 |
+| Consensus Protocol | QBFT |
+| Active Validators | 4 |
 
-El despliegue de Blockchain en Azure quedó pendiente debido al agotamiento de los créditos de Azure for Students y a las restricciones de presupuesto del proyecto. Se dispone de una [guía técnica para el despliegue cloud](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/blob/feature/besu-private-network/blockchain/besu/DEPLOY_AZURE.md), pero la integración con el backend alojado en Azure aún no ha sido validada. Para la sustentación se utilizará el entorno local, en el que se comprobó el funcionamiento del registro, la verificación y la recuperación de evidencias.
+Los procedimientos para configurar y ejecutar la infraestructura se encuentran documentados en:
+
+[BESU_LOCAL.md](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/blob/feature/besu-private-network/blockchain/besu/BESU_LOCAL.md)
+
+
+##### Cloud Deployment Considerations
+
+El despliegue de Blockchain en Azure quedó pendiente debido al agotamiento de los créditos de Azure for Students y a las restricciones de presupuesto del proyecto.
+
+Se dispone de una guía técnica para el despliegue cloud:
+
+[DEPLOY_AZURE.md](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/blob/feature/besu-private-network/blockchain/besu/DEPLOY_AZURE.md)
+
+Sin embargo, la integración de Blockchain con un backend alojado en Azure aún no ha sido validada.
+
+Para la sustentación se utilizará el entorno local, en el cual se comprobó el funcionamiento del registro de evidencias, la verificación de integridad y la recuperación de operaciones pendientes.
+
+La ejecución de cuatro validadores en un mismo equipo permite demostrar el funcionamiento del consenso QBFT, pero no representa un despliegue distribuido entre servidores físicamente independientes.
+
+Como trabajo futuro se considera el despliegue de los nodos en infraestructura cloud, la distribución de los validadores en diferentes entornos y la validación integral de evidencias provenientes del dispositivo físico ESP32.
+
+
+#### 7.2.3.8. Team Collaboration Insights during Sprint
+
+Durante el Sprint 3, el trabajo de FreshSense comprende las mejoras de los componentes funcionales compartidos y la incorporación de tecnologías emergentes específicas del curso de Arquitectura de Software Emergentes.
+
+La organización del trabajo considera cinco aspectos principales: Landing Page, Inventory & User Experience, Monitoring, Alerts & Reports, Blockchain & Traceability y Deployment & Testing.
+
+Los componentes compartidos de FreshSense se gestionan mediante los repositorios de frontend y Landing Page, mientras que la implementación específica de Blockchain se encuentra en el repositorio Backend de la organización correspondiente a Arquitectura de Software Emergentes.
+
+| Repository | Organization | Product | Sprint 3 Contribution |
+|---|---|---|---|
+| [Frontend](https://github.com/1ASI0572-2620-8725/Frontend) | 1ASI0572-2620-8725 | Web Application | Filtros, búsqueda global, onboarding, accesibilidad, monitoreo, alertas y reportes. |
+| [landing-page-V2](https://github.com/1ASI0572-2620-8725/landing-page-V2) | 1ASI0572-2620-8725 | Landing Page | Actualización del contenido, segmentos objetivo, beneficios, planes y video About-the-Product. |
+| [Backend](https://github.com/1ASI0728-2620-9075-ase-G4/Backend) | 1ASI0728-2620-9075-ase-G4 | Blockchain & Backend | Integración de Hyperledger Besu, contratos inteligentes, Transactional Outbox y pruebas de validación. |
+| [report-G4](https://github.com/1ASI0728-2620-9075-ase-G4/report-G4) | 1ASI0728-2620-9075-ase-G4 | Project Report | Documentación de las actividades, decisiones arquitectónicas y evidencias del Sprint 3. |
+
+
+##### Team Members
+
+| Team Member | GitHub Username | Aspect |
+|---|---|---|
+| Romina Alejandra Tuesta Marin | Romimi1 | Inventory & User Experience |
+| Carlos Matthew Gonzáles Valverde | Carlos12324 | Blockchain & Traceability |
+| Sebastian Alexander Ramos Calagua | DazzliBoy | Deployment & Testing |
+| Maria Fernanda Mostajo Orosco | Mafer-m30 | Monitoring, Alerts & Reports |
+| Eduardo Jose Cossar Sánchez | coleeeee-dev | Landing Page |
+
+Los aspectos indicados corresponden a la propuesta de organización del Sprint. La evidencia de autoría de los cambios de código se presenta de manera independiente mediante los commits registrados en GitHub.
+
+
+##### Frontend Collaboration Insights
+
+En el repositorio compartido de la aplicación web se registraron nueve commits relacionados con la implementación de las funcionalidades del Sprint 3.
+
+Los cambios se desarrollaron en la rama `feature/sprint3-frontend-validacion`, utilizando Conventional Commits para identificar las funcionalidades incorporadas.
+
+Los nueve commits de desarrollo identificados en esta sección fueron publicados mediante la cuenta `Romimi1`, correspondiente a Romina Tuesta Marin.
+
+- [Frontend - Contributors](https://github.com/1ASI0572-2620-8725/Frontend/graphs/contributors)
+- [Frontend - Sprint 3 Commits](https://github.com/1ASI0572-2620-8725/Frontend/commits/feature/sprint3-frontend-validacion/)
+
+La organización de los commits permite identificar las modificaciones relacionadas con internacionalización, inventario, búsqueda, onboarding, accesibilidad, monitoreo, alertas y reportes.
+
+
+##### Landing Page Collaboration Insights
+
+La nueva versión de la Landing Page se publicó en el repositorio `landing-page-V2`, utilizando la rama `main`.
+
+El commit `45289cf`, publicado mediante la cuenta `Romimi1`, contiene la actualización del contenido comercial, imágenes relacionadas con los segmentos objetivo, beneficios, planes y video About-the-Product.
+
+- [Landing Page - Contributors](https://github.com/1ASI0572-2620-8725/landing-page-V2/graphs/contributors)
+- [Landing Page - Commits](https://github.com/1ASI0572-2620-8725/landing-page-V2/commits/main/)
+
+
+##### Blockchain Collaboration Insights
+
+La implementación de Blockchain se desarrolló en la rama `feature/besu-private-network` del repositorio Backend de Arquitectura de Software Emergentes.
+
+El commit [9b80208](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/commit/9b80208), publicado mediante la cuenta `Carlos12324`, corresponde a Carlos Gonzáles Valverde.
+
+Este commit registra la implementación de la red privada Hyperledger Besu, el consenso QBFT, los componentes de persistencia, el explorador Blockchain y los procedimientos de validación y despliegue.
+
+Asimismo, el commit [7744739](https://github.com/1ASI0728-2620-9075-ase-G4/report-G4/commit/7744739) del repositorio del informe documenta la implementación y las evidencias de validación de Blockchain durante el Sprint 3.
+
+- [Backend - Contributors](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/graphs/contributors)
+- [Backend - Blockchain Commits](https://github.com/1ASI0728-2620-9075-ase-G4/Backend/commits/feature/besu-private-network/)
+- [Project Report - Chapter 7 Commits](https://github.com/1ASI0728-2620-9075-ase-G4/report-G4/commits/feature/chapter7/)
+
+
+##### Collaboration Analysis
+
+| GitHub Username | Verified Commit Evidence | Contribution |
+|---|---|---|
+| Romimi1 | 9 commits en Frontend y 1 commit en landing-page-V2 | Implementación registrada de las mejoras funcionales compartidas de FreshSense. |
+| Carlos12324 | Commit `9b80208` en Backend y commit `7744739` en report-G4 | Implementación y documentación de Blockchain. |
+| DazzliBoy | Pendiente de incorporar evidencia individual del Sprint 3. | Deployment & Testing, según la distribución propuesta. |
+| Mafer-m30 | Pendiente de incorporar evidencia individual del Sprint 3. | Monitoring, Alerts & Reports, según la distribución propuesta. |
+| coleeeee-dev | Pendiente de incorporar evidencia individual del Sprint 3. | Landing Page, según la distribución propuesta. |
+
+El historial de commits permite identificar la autoría de los cambios publicados y mantener la trazabilidad de las funcionalidades desarrolladas.
+
+La cantidad de commits no representa necesariamente la totalidad del trabajo de cada integrante, debido a que las actividades de diseño, validación, coordinación y revisión pueden realizarse de manera colaborativa.
+
+Para completar la evidencia de participación del Sprint deben incorporarse las capturas de los analíticos de GitHub, junto con los registros de las contribuciones individuales que todavía no se encuentran documentados.
+
+
+##### Sprint 3 Results
+
+El Sprint 3 permitió consolidar la experiencia funcional de FreshSense mediante mejoras de inventario, búsqueda, onboarding, accesibilidad, monitoreo y reportes, así como actualizar la presentación comercial de la Landing Page.
+
+Adicionalmente, la implementación de Blockchain permitió incorporar mecanismos de trazabilidad verificable mediante una red privada Hyperledger Besu y contratos inteligentes.
+
+La utilización del patrón Transactional Outbox permitió demostrar la recuperación de evidencias pendientes de publicación ante interrupciones temporales de Blockchain, fortaleciendo la resiliencia de la arquitectura.
+
+La validación local registra 89 pruebas automatizadas aprobadas y evidencias de integridad, persistencia e idempotencia de las operaciones realizadas.
+
+Como oportunidades de mejora se mantiene la necesidad de completar el despliegue cloud de Blockchain, validar la integración de extremo a extremo con el dispositivo físico ESP32 y ampliar las evidencias de colaboración correspondientes a los integrantes del equipo.
 
 ## 7.3. Validation Interviews
 
