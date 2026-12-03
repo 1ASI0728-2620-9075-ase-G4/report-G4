@@ -7056,15 +7056,54 @@ Las principales oportunidades de mejora se concentran en adaptar la presentació
 
 
 ## 7.4. Video About-the-Product
+El video *About-the-Product* de **FreshSense** tiene como objetivo presentar de manera clara, breve y atractiva la propuesta de valor de nuestra solución IoT, dirigida a propietarios y administradores de restaurantes, así como a empresas dedicadas a la distribución y cadena de frío de alimentos perecibles.
+
+A través de un enfoque promocional, el video expone la problemática relacionada con el deterioro de alimentos, presenta las principales características de FreshSense y explica cómo la integración de dispositivos IoT con una aplicación web busca facilitar el monitoreo de condiciones ambientales, la gestión de inventarios y la identificación de situaciones que requieren atención.
+
+Asimismo, se presentan los principales beneficios de la solución, destacando su contribución a la organización de productos, el control de las condiciones de conservación y la reducción potencial de pérdidas por deterioro.
+
+El video contempla demostraciones de interacción con las funcionalidades de monitoreo, inventario y alertas, además de un espacio destinado a incorporar testimonios reales de usuarios pertenecientes a ambos segmentos objetivo, obtenidos durante las entrevistas de validación.
+
+A continuación, se presenta la evidencia audiovisual del video *About-the-Product*, destinado a su publicación en Microsoft Stream/Clipchamp y YouTube, así como a su integración en el Landing Page de FreshSense.
+
+**Captura representativa del video:**
+
+![alt text](Assets/atp.png)
+
+**Enlace del video en YouTube:**
+
+https://youtu.be/LCKnt06wxJ4
+
+**Duración:** 01:55 minutos.
+
+**Formato:** MP4.
+
+El video está orientado a comunicar los beneficios de FreshSense a potenciales clientes y usuarios, facilitando la comprensión de su funcionamiento y promoviendo el interés por la solución. La versión de YouTube ya está incrustada en la landing publicada, en la sección «Video sobre el producto». La captura de esa sección está en 6.2.3.6.
+
 
 <div style="page-break-after: always;"></div>
 
-# Conclusiones
-El análisis realizado permitió identificar que los dueños de negocios de alimentos fríos enfrentan dificultades relacionadas con el control constante de sus productos perecibles y las condiciones necesarias para su adecuada conservación. El deterioro de los alimentos, las fallas en la cadena de frío y la falta de información oportuna pueden generar mermas y pérdidas económicas que afectan directamente la rentabilidad del negocio. Asimismo, se identificó la necesidad de contar con una solución tecnológica sencilla que facilite el monitoreo del inventario, permita recibir alertas ante posibles riesgos y proporcione información útil para tomar decisiones oportunas. En este contexto, FreshSense busca responder a estas necesidades mediante una herramienta que contribuya a reducir las pérdidas, mejorar el control de los productos y optimizar la gestión del negocio.
 
-# Conclusiones y recomendaciones
+## Conclusiones
 
-El análisis realizado permitió identificar que los dueños de negocios de alimentos fríos enfrentan dificultades relacionadas con el control constante de sus productos perecibles y las condiciones necesarias para su adecuada conservación. El deterioro de los alimentos, las fallas en la cadena de frío y la falta de información oportuna pueden generar mermas y pérdidas económicas que afectan directamente la rentabilidad del negocio. Asimismo, se identificó la necesidad de contar con una solución tecnológica sencilla que facilite el monitoreo del inventario, permita recibir alertas ante posibles riesgos y proporcione información útil para tomar decisiones oportunas. En este contexto, FreshSense busca responder a estas necesidades mediante una herramienta que contribuya a reducir las pérdidas, mejorar el control de los productos y optimizar la gestión del negocio.
+La aplicación de Lean UX y del análisis de segmentos permitió reconocer que, aunque restaurantes y distribuidoras trabajan con productos y volúmenes distintos, comparten el mismo recorrido: recibir la mercadería, conservarla en frío, vigilar su estado y decidir qué usar o despachar primero. Este hallazgo permitió diseñar una sola plataforma para los dos segmentos, en la que cambian los términos (insumo o lote, cocina o almacén) pero no el flujo de trabajo, lo que simplificó el diseño de la solución sin dejar de lado las necesidades particulares de cada usuario.
+
+El diseño de la solución con Domain-Driven Design y el modelo C4 permitió dividir el problema en bounded contexts con responsabilidades claras, como la gestión de usuarios, sensores, inventario, monitoreo IoT, alertas y reportes. Esta separación facilitó que cada integrante trabajara sobre un contexto sin afectar a los demás, y permitió incorporar nuevas capacidades, como la lectura de etileno, ampliando un contexto existente en lugar de rehacer la arquitectura.
+
+La incorporación de una capa Edge entre el dispositivo y el backend demostró ser una decisión adecuada para el entorno operativo de los clientes. Al clasificar las lecturas cerca del sensor y conservarlas cuando se pierde la conexión a internet, la solución sigue alertando sobre fallas en la cadena de frío aun cuando la red del local no es estable, que es justamente el momento en que el riesgo de merma es mayor.
+
+El paso de la simulación en Wokwi al prototipo físico con ESP32, sensor AM2302 y sensor de gas MQ135 permitió validar el flujo completo del dato, desde la cámara de frío hasta la aplicación web y móvil. Las pruebas con hardware real ayudaron a ajustar las bandas de frescura y a detectar diferencias que no aparecían en la simulación, confirmando la importancia de probar con dispositivos reales lo antes posible.
+
+El trabajo en tres Sprints con Scrum permitió entregar valor de forma incremental: en el Sprint 1 se construyeron la Landing Page y la aplicación web; en el Sprint 2, el prototipo físico, el Edge API y la aplicación móvil; y en el Sprint 3 se mejoró la experiencia de uso a partir de la validación. La revisión de cada Sprint permitió ajustar el alcance a la capacidad real del equipo, retirando del desarrollo las historias que requerían cambios mayores en el backend y priorizando la calidad de lo que el usuario ve y utiliza.
+
+Las entrevistas de validación con usuarios de ambos segmentos y la evaluación heurística aportaron información que no se había previsto en el diseño inicial, como la necesidad de distinguir los productos por vencer, identificar de qué cámara proviene cada lectura, conocer el origen de cada alerta y encontrar rápidamente un producto. Atender estos hallazgos en el Sprint 3 confirmó que validar con usuarios reales es tan importante como construir la solución, ya que permite corregir problemas de uso antes de que afecten la adopción del producto.
+
+La definición de criterios de aceptación en Gherkin y el uso de pruebas unitarias e integrales permitieron verificar que cada historia cumpliera con lo esperado por el usuario. Asimismo, el uso de Conventional Commits, ramas por funcionalidad y Pull Requests revisados por el equipo facilitó la trazabilidad entre las historias de usuario, el código y la evidencia presentada en cada Sprint Review.
+
+Finalmente, el proyecto permitió identificar limitaciones que deben considerarse en futuras versiones. El sensor MQ135 no es selectivo al etileno, por lo que su lectura debe entenderse como una estimación del ambiente de la cámara y no como una medición exacta. Además, funcionalidades como el alta de insumos por código QR, la gestión de colaboradores por sede, el registro de causas de merma y el reporte semanal quedaron fuera del alcance de este proyecto, pero forman parte del Product Backlog y representan una ruta clara de evolución para FreshSense.
+
+<div style="page-break-after: always;"></div>
+
 
 # Video About-the-Team
 
@@ -7105,3 +7144,6 @@ Video About-the-Team - FreshEat: https://www.canva.com/design/DAHbB-Oil2M/O66FfU
 # Bibliografía
 
 # Anexos
+
+
+Link a repositorio de github: https://github.com/1ASI0728-2620-9075-ase-G4
