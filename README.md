@@ -285,6 +285,83 @@ La solución debe considerar además la integración con dispositivos físicos, 
 Por lo tanto, el diseño arquitectónico busca alcanzar una solución que proporcione un balance adecuado entre **rendimiento, disponibilidad, confiabilidad, seguridad, escalabilidad y modificabilidad**, manteniendo al mismo tiempo los límites definidos mediante Domain-Driven Design.
 
 
+#### Automatización Low-Code de notificaciones multicanal sobre el estado de conservación de alimentos mediante n8n
+
+Como parte del diseño estratégico de FreshSense, se propone incorporar **n8n** como herramienta de automatización Low-Code para complementar los mecanismos de monitoreo y notificación de la plataforma. El propósito de esta integración es comunicar oportunamente situaciones que puedan comprometer la conservación de los alimentos, sin que los responsables del negocio necesiten consultar constantemente la aplicación web. De esta manera, se busca facilitar la toma de decisiones preventivas y contribuir a la reducción de las pérdidas por deterioro de productos perecibles.
+
+**Escenarios de automatización**
+
+La propuesta contempla tres escenarios principales:
+
+- **Alertas preventivas:** comunicación de desviaciones en las condiciones ambientales de las zonas de conservación, como temperatura y humedad, o cambios en los indicadores de frescura que puedan representar un riesgo de deterioro.
+- **Alertas críticas:** notificación prioritaria cuando los indicadores de monitoreo y las reglas de conservación de FreshSense determinen que un producto ha alcanzado un estado crítico.
+- **Resumen semanal del inventario:** reporte consolidado de los productos en buen estado, en riesgo y en estado crítico, facilitando la toma de decisiones sobre su conservación y utilización.
+
+Se propone utilizar **WhatsApp Business Cloud API** como canal principal de comunicación y el correo electrónico como canal alternativo (fallback), de acuerdo con las preferencias y autorizaciones de cada responsable. La siguiente figura presenta la distribución de los mensajes en ambos canales.
+
+<figure id="fig-n8n-notificaciones" style="margin:1.5em 0;text-align:center">
+<img src="Assets/n8n-notificaciones-multicanal.png" alt="Notificaciones multicanal de FreshSense por WhatsApp y correo electrónico." style="max-width:100%;height:auto"/>
+<figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Propuesta de notificaciones multicanal sobre el estado de conservación de alimentos — FreshSense.</em></figcaption>
+</figure>
+
+**Integración arquitectónica propuesta**
+
+El Backend API de FreshSense, desarrollado mediante Spring Boot, conservará la responsabilidad de procesar la información de monitoreo IoT, aplicar las reglas de negocio y determinar el estado de conservación de los productos. El componente encargado de procesar las notificaciones podrá comunicar las alertas registradas a n8n de manera asíncrona mediante un webhook autenticado sobre HTTPS. Esta integración se plantea como una extensión del flujo de procesamiento de notificaciones definido mediante Attribute-Driven Design, sin sustituir los mecanismos internos de alerta ni modificar las responsabilidades de los bounded contexts.
+
+El primer workflow recibirá el evento de alerta, validará su contenido y clasificará su prioridad según el estado informado por FreshSense. Posteriormente, preparará el mensaje correspondiente e intentará entregarlo mediante WhatsApp. Si el envío falla, se activará el mecanismo alternativo de correo electrónico. El resultado deberá registrarse, incluyendo los casos en los que ninguno de los canales permita completar la entrega.
+
+<figure id="fig-n8n-alertas" style="margin:1.5em 0;text-align:center">
+<img src="Assets/n8n-workflow-alertas.png" alt="Workflow propuesto de n8n para alertas preventivas y críticas de conservación." style="max-width:100%;height:auto"/>
+<figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Workflow propuesto para la automatización de alertas preventivas y críticas mediante n8n.</em></figcaption>
+</figure>
+
+El segundo workflow se iniciará mediante una ejecución programada semanal. n8n consultará la información autorizada del inventario a través de una API de FreshSense, consolidará los productos según el estado de conservación informado por el backend y preparará el reporte correspondiente. El acceso a los datos se realizará a través de la API, manteniendo al Backend API como responsable de la autorización y de las reglas de negocio. El envío del reporte utilizará WhatsApp como canal principal; la ruta de correo electrónico se ejecutará únicamente cuando se confirme un fallo del canal principal, no de forma simultánea.
+
+<figure id="fig-n8n-resumen-semanal" style="margin:1.5em 0;text-align:center">
+<img src="Assets/n8n-workflow-resumen-semanal.png" alt="Workflow propuesto de n8n para el resumen semanal del inventario y envío multicanal." style="max-width:100%;height:auto"/>
+<figcaption style="font-size:0.9em;color:#555;margin-top:0.4em"><em>Workflow propuesto para la generación y distribución del resumen semanal del inventario mediante n8n.</em></figcaption>
+</figure>
+
+Los flujos deberán contemplar mecanismos de reintento limitado, control de duplicidad mediante identificadores de notificación y registro persistente del resultado de entrega. Para detectar fallos posteriores a la aceptación de un mensaje por el proveedor, se considerarán sus estados de entrega. Las notificaciones pendientes deberán conservarse hasta completar su envío o registrar explícitamente su condición de fallo, evitando que una interrupción de n8n o de los proveedores externos comprometa el procesamiento de mediciones y las funcionalidades principales de FreshSense.
+
+**Justificación del enfoque Low-Code y Pro-Code**
+
+La elección de n8n se fundamenta en su capacidad para integrar servicios externos mediante flujos de trabajo visuales, utilizando nodos de recepción de webhooks, ejecución programada, solicitudes HTTP, procesamiento de datos, envío de mensajes y manejo de errores. Frente a una alternativa completamente Pro-Code, n8n permitiría modificar las plantillas, los canales de comunicación y la programación de reportes sin introducir cambios significativos en la lógica central del dominio.
+
+FreshSense combinará ambos enfoques de manera complementaria:
+
+| Enfoque | Tecnología | Responsabilidad |
+|---|---|---|
+| **Pro-Code** | Spring Boot | Procesamiento de mediciones, reglas de negocio, gestión del inventario y determinación del estado de conservación. |
+| **Low-Code** | n8n | Orquestación de notificaciones, integración con canales externos, manejo de errores y programación de reportes. |
+
+Esta separación de responsabilidades mantiene las decisiones del dominio dentro de FreshSense y permite que los mecanismos de comunicación evolucionen de manera independiente. La incorporación de n8n también introduce la necesidad de administrar credenciales, controlar el acceso a los workflows y supervisar su ejecución, aspectos que deberán considerarse en una futura incorporación de la tecnología.
+
+**Contribución a los atributos de calidad**
+
+| Atributo de calidad | Contribución esperada |
+|---|---|
+| **Modifiability** | Facilita la incorporación y modificación de canales de comunicación sin alterar las reglas centrales del dominio. |
+| **Maintainability** | Permite organizar y mantener los flujos de automatización mediante una representación visual de sus responsabilidades. |
+| **Reliability** | Contempla reintentos, control de duplicidad, conservación de notificaciones pendientes y un canal alternativo ante fallos externos. |
+| **Availability** | Desacopla la distribución de notificaciones del procesamiento principal de FreshSense, favoreciendo la continuidad de las funcionalidades centrales. |
+| **Security** | Considera la autenticación de webhooks, conexiones HTTPS, protección de credenciales, autorización de consultas y minimización de los datos comunicados. |
+| **Interoperability** | Facilita la integración entre el Backend API y proveedores externos mediante interfaces y protocolos estándar. |
+| **Usability** | Proporciona acceso oportuno a información relevante mediante canales de comunicación familiares para los responsables del negocio. |
+
+La propuesta se relaciona directamente con las User Stories **US06**, correspondiente al monitoreo IoT; **US07**, relacionada con el estado de conservación de productos; y **US08**, orientada a las alertas preventivas de conservación. Asimismo, se alinea con la Technical Story **TS42**, relacionada con el procesamiento y la distribución de notificaciones, y contribuye al Quality Attribute Scenario **QAS-02**, asociado con la confiabilidad ante la indisponibilidad temporal de proveedores externos de notificaciones. La separación de responsabilidades también favorece el Architectural Driver **QAD-07**, relacionado con la modificabilidad de las integraciones.
+
+**Rol de las tecnologías emergentes en FreshSense**
+
+| Tecnología | Rol dentro de FreshSense |
+|---|---|
+| **Internet of Things (IoT)** | Obtención de información sobre las condiciones ambientales de las zonas de conservación mediante dispositivos físicos. |
+| **Blockchain** | Registro verificable de evidencias asociadas con la trazabilidad alimentaria mediante una red blockchain privada y contratos inteligentes. |
+| **Low-Code (n8n)** | Automatización propuesta de la comunicación multicanal de alertas y reportes asociados con la conservación de alimentos. |
+
+La combinación de estas tecnologías permite diferenciar las responsabilidades de adquisición de información, trazabilidad y comunicación. La incorporación de n8n se plantea como una evolución arquitectónica que complementa las capacidades de FreshSense sin sustituir el procesamiento de las mediciones IoT, las reglas de negocio o los mecanismos de trazabilidad. Los beneficios descritos corresponden a los objetivos esperados del diseño propuesto.
+
+
 ### 4.1.2. Attribute-Driven Design Inputs
 
 El proceso de Attribute-Driven Design de FreshSense considera tres tipos principales de entradas: **Primary Functionality**, **Quality Attribute Scenarios** y **Constraints**.
